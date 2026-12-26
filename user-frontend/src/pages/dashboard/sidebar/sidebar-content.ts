@@ -8,6 +8,7 @@ import CogIcon from "@/svg/CogIcon";
 import HomeIcon from "@/svg/HomeIcon";
 import MyLearningIcon from "@/svg/MyLearningIcon";
 import ReferralNavIcon from "@/svg/ReferralNavIcon";
+import { FEATURES } from "@/config/features";
 
 export const examPrepNavbar = [
     {
@@ -55,10 +56,10 @@ export const skillPrepNavbar = [
         Icon: CogIcon,
         subLink: []
     },
-    {
+    ...(FEATURES.referEarn ? [{
         name: "Referrals",
         link: "/referrals",
         Icon: ReferralNavIcon,
         subLink: []
-    },
+    }] : []),
 ]

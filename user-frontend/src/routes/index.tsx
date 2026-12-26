@@ -36,6 +36,7 @@ import PricingPlans from "@/pages/pricing-plans/PricingPlans";
 import PrivacyPolicy from "@/pages/privacy-policy/PrivacyPolicy";
 import TermCondition from "@/pages/term-condition/TermCondition";
 import LogoLoader from "@/ui/LogoLoader";
+import { FEATURES } from "@/config/features";
 
 export default function Index() {
     const { accountMode } = useAccount();
@@ -82,7 +83,7 @@ export default function Index() {
                         : accountMode !== "exam" ? <SkillOverview />
                         : <Navigate to="/home" replace />
                     } />
-                    <Route path="/referrals" element={<ReferralsIndex />} />
+                    {FEATURES.referEarn && <Route path="/referrals" element={<ReferralsIndex />} />}
 
                 </Route>
                 <Route element={<OnboardLayout />}>

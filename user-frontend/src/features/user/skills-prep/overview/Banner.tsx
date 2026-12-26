@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { FEATURES } from "@/config/features";
 
 export default function Banner() {
     return (
@@ -8,7 +9,7 @@ export default function Banner() {
                 <div>
                     <div className="skill-banner-content">
                         <div className="skill-banner-title">Start Your Learning Journey!</div>
-                        <p className="skill-banner-para">Buy a bundle and get lifetime access + referral rewards.</p>
+                        <p className="skill-banner-para">Buy a bundle and get lifetime access{FEATURES.referEarn ? " + referral rewards" : ""}.</p>
                     </div>
                     <div>
                         <Link className="skill-banner-cta" to={"/explore-bundle"}>Explore bundles</Link>

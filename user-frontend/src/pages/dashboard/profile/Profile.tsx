@@ -9,6 +9,7 @@ import TansactionHistory from "./components/tansaction-history/TansactionHistory
 import UseProfileDetails from "./hooks/useProfileDetails";
 import "./profile.css";
 import SkillTransactionTable from "./SkillTransactionTable";
+import { FEATURES } from "@/config/features";
 
 export default function Profile() {
   const { ProfileDetailsData, getProfileDetails } = UseProfileDetails();
@@ -26,7 +27,7 @@ export default function Profile() {
           ProfileDetailsData={ProfileDetailsData}
         />
         {
-          accountMode === "exam" &&
+          accountMode === "exam" && FEATURES.referEarn &&
           <ReferEarn />
         }
         {

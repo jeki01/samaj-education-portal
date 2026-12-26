@@ -4,6 +4,7 @@ import BundleOverview from "./BundleOverview";
 import InfoSection from "./InfoSection";
 import "./overview.css";
 import ReferralSection from "./referral/ReferralSection";
+import { FEATURES } from "@/config/features";
 export default function SkillOverview() {
     return (
         <div className="p-4">
@@ -11,7 +12,7 @@ export default function SkillOverview() {
             <Banner />
             <BundleOverview />
             <InfoSection />
-            <ReferralSection />
+            {FEATURES.referEarn && <ReferralSection />}
         </div>
     )
 }

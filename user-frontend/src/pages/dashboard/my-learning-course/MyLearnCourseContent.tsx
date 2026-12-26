@@ -4,6 +4,7 @@ import CourseCard from "./components/course-card/CourseCard";
 import CourseCategories from "./components/course-categories/CourseCategories";
 import ReferEarnList from "./components/earn-list/ReferEarnList";
 import UsePurchasedCourseDetails from "./hook/usePurchasedCourseDetails";
+import { FEATURES } from "@/config/features";
 
 export default function MyLearnCourseContent() {
     const { purchasedCourseDetails } = UsePurchasedCourseDetails();
@@ -17,7 +18,7 @@ export default function MyLearnCourseContent() {
                 </div>
                 <div className="my-learn-course-similar !pt-8">
                     {
-                        purchasedCourseDetails?.expireStatus &&
+                        FEATURES.referEarn && purchasedCourseDetails?.expireStatus &&
                         <div className="refer-info-box">
                             <div className="refer-info-content">
                                 <h6 className="refer-info-title">Referred by</h6>
@@ -33,7 +34,7 @@ export default function MyLearnCourseContent() {
                         courseImage={purchasedCourseDetails?.courseImages}
                     />
                     {
-                        purchasedCourseDetails?.expireStatus &&
+                        FEATURES.referEarn && purchasedCourseDetails?.expireStatus &&
                         <ReferEarnList courseId={purchasedCourseDetails?._id} />
                     }
                     <div className="title">Similar Courses</div>

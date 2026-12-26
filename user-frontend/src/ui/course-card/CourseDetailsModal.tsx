@@ -19,6 +19,7 @@ import CourseDescription from "./components/course-description/CourseDescription
 import HeartOutlineIcon from "@/svg/HeartOutlineIcon";
 import { handleWalletPrice } from "@/helper/course-pricing.helper";
 import { formatNumber } from "@/helper/global.helper";
+import { FEATURES } from "@/config/features";
 
 export default function CourseDetailsModal({ isOpen, onOpenChange, course, fixedDiscountPrice, walletPrice, onClose }: CourseDetailsModalProp) {
     const {
@@ -96,7 +97,7 @@ export default function CourseDetailsModal({ isOpen, onOpenChange, course, fixed
                                                     ))
                                                 }
                                             </div>
-                                            <ReferButton />
+                                            {FEATURES.referEarn && <ReferButton />}
                                             <CourseDescription
                                                 name={course?.courseName}
                                                 desc={course?.courseDescription}
