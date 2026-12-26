@@ -95,3 +95,18 @@
     line-height: 1.6;
     flex-shrink: 0;
 }
+/* refresh */
+.course-card-base { display: flex; flex-direction: column; }
+.course-card-media { position: relative; }
+.course-card-base .course-card-img { height: auto; aspect-ratio: 16 / 9; }
+.course-card-free {
+    position: absolute; top: 8px; right: 8px;
+    font-size: 10px; font-weight: 800; letter-spacing: .5px;
+    color: #065f46; background: #d1fae5;
+    padding: 3px 8px; border-radius: 999px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
+}
+.course-card-details { flex: 1; display: flex; flex-direction: column; padding: 12px; }
+.course-card-title { min-height: 2.7em; font-size: 14px; }
+.course-card-details > .flex:last-child { margin-top: auto; }
+.course-card-buy-btn { height: 38px; border-radius: 10px; font-size: 13px; }

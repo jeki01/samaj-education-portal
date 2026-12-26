@@ -13,18 +13,28 @@ export default function CourseCard({ course, isWishlistCard, deleteCardFn, walle
         discountPrice,
         onClose
     } = UseCourseCard(course);
+    const isFree = !Number(course?.coursePrice);
 
     return (
         <>
             <div className="course-card-base">
-                <img src={courseImage ? courseImage : "/course-img-dummy.png"} alt="course-img" className="course-card-img" />
+                <div className="course-card-media">
+                    <img src={courseImage ? courseImage : "/course-img-dummy.png"} alt="course-img" className="course-card-img" loading="lazy" />
+                    {isFree && <span className="course-card-free">FREE</span>}
+                </div>
                 <div className="course-card-details">
-                    <div className="course-card-title line-clamp-1" title={course?.courseName || "-"}>{course?.courseName || "-"}</div>
+                    <div className="course-card-title line-clamp-2" title={course?.courseName || "-"}>{course?.courseName || "-"}</div>
                     <div className="course-card-validity"><CalenderGreyIcon /> Validity {course?.courseValidity || 0} days </div>
                     <div className="flex items-center gap-x-2 justify-between">
                         <div className="course-card-pricing">
-                            <span className="course-card-final-price">₹ {formatNumber(course?.coursePrice) || 0}/-</span>
-                            <span className="course-card-orignal-price">₹ {formatNumber(discountPrice) || 0}/-</span>
+                            {isFree ? (
+                                <span className="course-card-final-price">Free</span>
+                            ) : (
+                                <>
+                                    <span className="course-card-final-price">₹{formatNumber(course?.coursePrice) || 0}</span>
+                                    {Number(discountPrice) > Number(course?.coursePrice) && <span className="course-card-orignal-price">₹{formatNumber(discountPrice)}</span>}
+                                </>
+                            )}
                         </div>
                         {
                             course?.subject?.name &&
@@ -32,7 +42,7 @@ export default function CourseCard({ course, isWishlistCard, deleteCardFn, walle
                         }
                     </div>
                     <div className="flex items-center gap-x-2">
-                        <button onClick={onOpen} type="button" className="course-card-buy-btn">Buy</button>
+                        <button onClick={onOpen} type="button" className="course-card-buy-btn">{isFree ? "Enroll Free" : "Buy Now"}</button>
                         {
                             isWishlistCard &&
                             <button onClick={() => {
