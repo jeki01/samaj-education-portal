@@ -1,4 +1,3 @@
-import TestListIcon from "@/svg/TestListIcon";
 import type { currentSelectedTestI, scheduleListI } from "../hook/useCompetition";
 import NoData from "./NoData";
 import { formatDateIntoReadable, formatMinutesIntoReadable, formatNumber, formatTimeIntoReadable, isTimeIsPassed } from "@/helper/global.helper";
@@ -34,7 +33,7 @@ function CountdownBadge({ scheduleDate, scheduleTime }: { scheduleDate: string; 
     const remaining = useCountdown(scheduleDate, scheduleTime);
     if (!remaining) return null;
     return (
-        <div style={{ background: "linear-gradient(90deg,#4B0082,#9933FF)", color: "#fff", borderRadius: "8px", padding: "6px 12px", fontSize: "13px", fontWeight: 600, display: "flex", alignItems: "center", gap: "6px", whiteSpace: "nowrap" }}>
+        <div className="cp-countdown">
             <span>⏳</span><span>Starts in {remaining}</span>
         </div>
     );
@@ -44,6 +43,7 @@ export default function ScheduleList({ scheduleListData, handleSetCurrTestDetail
     const { isOpen, onOpenChange, onClose, onOpen } = useDisclosure();
     const navigate = useNavigate();
     const [searchParams] = useSearchParams();
+    const upcoming = scheduleListData.filter(i => !(i.completed));
 
     useEffect(() => {
         const testId = searchParams.get("testId");
@@ -61,64 +61,62 @@ export default function ScheduleList({ scheduleListData, handleSetCurrTestDetail
     return (
         <>
             {
-                scheduleListData.filter(i => !(i.completed)).length > 0 ?
-                    scheduleListData.filter(i => !(i.completed)).map((item, i) => (
-                        <div className="scheduled-list-item" key={i}>
-                            <div className="item-details">
-                                <TestListIcon />
-                                <div className="item-content">
-                                    <div className="item-name truncate max-w-[200px]" title={item?.examName}>{item?.examName || "-"} </div>
-                                    <div className="scheduled-val test-duration-mob">Test Duration: {formatMinutesIntoReadable(item.totalExamTime) || "-"}</div>
-                                    <div className="scheduled-val test-duration-mob">Scheduled Date & Time: {formatDateIntoReadable(item?.scheduleDate) || "-"} | {formatTimeIntoReadable(item?.scheduleTime) || "-"}</div>
-                                </div>
-                            </div>
-                            <div className="scheduled-val">Test Duration: {formatMinutesIntoReadable(item.totalExamTime) || "-"}</div>
-                            <div className="scheduled-val">Scheduled Date & Time: {formatDateIntoReadable(item?.scheduleDate) || "-"} | {formatTimeIntoReadable(item?.scheduleTime) || "-"}</div>
-                            <div className="scheduled-val !text-[#9533FB] text-center whitespace-nowrap">
-                                {
-                                    item?.purchased ? ""
-                                        :
-                                        `₹ ${formatNumber(Number(item?.examPrice)) || "-"}/-`
-                                }
-                            </div>
-                            <div className="schedule-action-wrapper">
-                                <div className="scheduled-val test-duration-mob !text-[#9533FB] text-center whitespace-nowrap">
-                                    {
-                                        item?.purchased ? ""
-                                            :
-                                            `₹ ${formatNumber(Number(item?.examPrice)) || "-"}/-`
-                                    }
-                                </div>
-                                {
-                                    ((item as any)?.isPaused || (item as any)?.isEnded) ? (
-                                        <span style={{ background: "#fee2e2", color: "#dc2626", borderRadius: 20, padding: "4px 14px", fontSize: 13, fontWeight: 600 }}>🔴 Exam Ended</span>
-                                    ) : (item as any)?.isUpcoming ? (
-                                        <CountdownBadge scheduleDate={item.scheduleDate} scheduleTime={item.scheduleTime} />
-                                    ) : item?.purchased ?
-                                        <Button
-                                            isDisabled={isTimeIsPassed(item?.scheduleDate, item?.scheduleTime)}
-                                            className={`action ${isTimeIsPassed(item?.scheduleDate, item?.scheduleTime) ? "disabled" : ""}`}
-                                            onPress={() => navigate(`/my-learning-test/competition/${item?._id}?id=${item?.testSeriesId}`)}
-                                        >
-                                            Start
-                                        </Button>
-                                        :
-                                        <button className="action" onClick={() => {
-                                            handleSetCurrTestDetails({
-                                                id: item?._id || "-",
-                                                testName: item?.examName || "-",
-                                                testPrice: item?.examPrice || "-"
-                                            })
-                                            onOpen()
-                                        }}>
-                                            Enroll
-                                        </button>
-                                }
-                            </div>
-                        </div>
-                    ))
-                    :
-                    <NoData />
+                upcoming.length > 0 ? (
+                    <div className="cp-grid">
+                        {upcoming.map((item, i) => {
+                            const ended = (item as any)?.isPaused || (item as any)?.isEnded;
+                            const passed = isTimeIsPassed(item?.scheduleDate, item?.scheduleTime);
+                            const price = Number(item?.examPrice);
+                            return (
+                                <article className="cp-card" key={item?._id || i}>
+                                    <div className="cp-card-top">
+                                        <div className="cp-card-date">
+                                            <span className="cp-card-date-label">{formatDateIntoReadable(item?.scheduleDate) || "-"}</span>
+                                            <span className="cp-card-date-time">{formatTimeIntoReadable(item?.scheduleTime) || "-"}</span>
+                                        </div>
+                                        {item?.purchased
+                                            ? <span className="cp-pill cp-pill-green">✓ Enrolled</span>
+                                            : <span className="cp-pill">{price ? `₹${formatNumber(price)}` : "Free"}</span>}
+                                    </div>
+                                    <h3 className="cp-card-title" title={item?.examName}>{item?.examName || "-"}</h3>
+                                    <div className="cp-card-meta">
+                                        <span>⏱ {formatMinutesIntoReadable(item.totalExamTime) || "-"}</span>
+                                        {item?.marksPerQuestion && <span>✅ +{item.marksPerQuestion} / question</span>}
+                                        {Number(item?.negativeMarkings) > 0 && <span>➖ -{item.negativeMarkings} negative</span>}
+                                    </div>
+                                    <div className="cp-card-foot">
+                                        {ended ? (
+                                            <span className="cp-pill cp-pill-red">Exam ended</span>
+                                        ) : (item as any)?.isUpcoming ? (
+                                            <CountdownBadge scheduleDate={item.scheduleDate} scheduleTime={item.scheduleTime} />
+                                        ) : item?.purchased ? (
+                                            <Button
+                                                isDisabled={passed}
+                                                className="cp-btn"
+                                                onPress={() => navigate(`/my-learning-test/competition/${item?._id}?id=${item?.testSeriesId}`)}
+                                            >
+                                                {passed ? "Time over" : "Start test →"}
+                                            </Button>
+                                        ) : (
+                                            <button className="cp-btn" onClick={() => {
+                                                handleSetCurrTestDetails({
+                                                    id: item?._id || "-",
+                                                    testName: item?.examName || "-",
+                                                    testPrice: item?.examPrice || "-"
+                                                })
+                                                onOpen()
+                                            }}>
+                                                Enroll now
+                                            </button>
+                                        )}
+                                    </div>
+                                </article>
+                            )
+                        })}
+                    </div>
+                ) : (
+                    <NoData icon="🗓️" title="No competitions scheduled" subtitle="New competitions will appear here. Check back soon!" />
+                )
             }
 
             <BuyCompetitionTestModal

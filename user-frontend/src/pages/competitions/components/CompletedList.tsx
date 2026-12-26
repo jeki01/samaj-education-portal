@@ -1,48 +1,50 @@
-import SuccessCircularCheckIcon from "@/svg/SuccessCircularCheckIcon";
-import TestListIcon from "@/svg/TestListIcon";
 import type { scheduleListI } from "../hook/useCompetition";
 import NoData from "./NoData";
 import { formatDateIntoReadable, isDateIsPassed } from "@/helper/global.helper";
 import { useNavigate } from "react-router";
 import { Button } from "@heroui/react";
 
+const tone = (p: number) => (p >= 75 ? "green" : p >= 40 ? "amber" : "red");
+
 export default function CompletedList({ scheduleListData }: CompletedListProps) {
     const navigate = useNavigate();
+    const done = scheduleListData.filter(i => i.completed);
+    if (done.length === 0) {
+        return <NoData icon="🎯" title="No completed competitions yet" subtitle="Once you finish a competition, your score will show up here." />;
+    }
     return (
-        <>
-            {
-                scheduleListData.filter(i => i.completed).length > 0 ?
-                    scheduleListData.filter(i => i.completed).map((item, i) => (
-                        <div className="scheduled-list-item" key={i}>
-                            <div className="item-details completed-test-details">
-                                <TestListIcon />
-                                <div className="item-content">
-                                    <div className="item-name truncate">{item?.examName} </div>
-                                    <div className="scheduled-val test-duration-mob">{formatDateIntoReadable(item?.scheduleDate)}</div>
-                                </div>
+        <div className="cp-grid">
+            {done.map((item, i) => {
+                const pct = Math.round(Number(item?.percentage) || 0);
+                const chatClosed = isDateIsPassed(item?.scheduleDate);
+                return (
+                    <article className="cp-card" key={item?._id || i}>
+                        <div className="cp-card-top">
+                            <div className="cp-card-date">
+                                <span className="cp-card-date-label">{formatDateIntoReadable(item?.scheduleDate) || "-"}</span>
+                                <span className="cp-card-date-time">Completed</span>
                             </div>
-                            <div className="scheduled-val">{formatDateIntoReadable(item?.scheduleDate)}</div>
-                            <div className="scheduled-val completed-test-count flex items-center"><SuccessCircularCheckIcon /> <span className="ml-1 text-[#00BD58] flex items-center">{item?.correct}</span> /{item?.totalQuestions}</div>
-                            <div className="scheduled-val completed-test-score">
-                                <div className="score">Score {item?.percentage}%</div>
-                            </div>
-                            <div className="completed-action-wrapper">
-                                <div className="scheduled-val  test-score-mob">
-                                    <div className="score">Score {item?.percentage}%</div>
-                                </div>
-                                <Button
-                                    className={`action ${isDateIsPassed(item?.scheduleDate) ? "disabled" : ""}`}
-                                    onPress={() => navigate(`/competitions/chat/${item?._id}`)}
-                                    isDisabled={isDateIsPassed(item?.scheduleDate)}
-                                >
-                                    Global Chat
-                                </Button>
+                            <div className={`cp-score cp-score-${tone(pct)}`} style={{ ["--p" as string]: `${pct}` }}>
+                                <span>{pct}%</span>
                             </div>
                         </div>
-                    ))
-                    : <NoData />
-            }
-        </>
+                        <h3 className="cp-card-title" title={item?.examName}>{item?.examName || "-"}</h3>
+                        <div className="cp-card-meta">
+                            <span>✅ {item?.correct ?? 0} / {item?.totalQuestions ?? 0} correct</span>
+                        </div>
+                        <div className="cp-card-foot">
+                            <Button
+                                className="cp-btn cp-btn-outline"
+                                onPress={() => navigate(`/competitions/chat/${item?._id}`)}
+                                isDisabled={chatClosed}
+                            >
+                                {chatClosed ? "Chat closed" : "💬 Global Chat"}
+                            </Button>
+                        </div>
+                    </article>
+                )
+            })}
+        </div>
     )
 }
 

@@ -138,7 +138,7 @@ export default function SideBar({ toggleMenu, handleClose }: { toggleMenu: boole
                         <div className="sidebar__mode__icon"><AccountSwitchIcon /></div>
                         <div className="flex min-w-0 flex-1 flex-col items-start">
                             <div className="text-[10px] font-semibold uppercase tracking-wider text-[#9533FB]/70">Mode</div>
-                            <div className="w-full truncate text-[13px] font-semibold text-[#4c1d95]">{accountMode === "skills" ? "Skills Preparation" : "Exam Preparation"}</div>
+                            <div className="w-full text-[12.5px] leading-tight font-semibold text-[#4c1d95]">{accountMode === "skills" ? "Skills Preparation" : "Exam Preparation"}</div>
                         </div>
                         <div className="sidebar__mode__switch" aria-label="Switch"><RightArrowIcon /></div>
                     </button>
