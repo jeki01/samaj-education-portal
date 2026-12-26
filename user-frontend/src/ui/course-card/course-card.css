@@ -110,3 +110,11 @@
 .course-card-title { min-height: 2.7em; font-size: 14px; }
 .course-card-details > .flex:last-child { margin-top: auto; }
 .course-card-buy-btn { height: 38px; border-radius: 10px; font-size: 13px; }
+.course-card-remove-btn {
+    flex-shrink: 0;
+    width: 38px; height: 38px; margin-top: 8px;
+    border-radius: 10px;
+    display: grid; place-items: center;
+    color: #dc2626; background: #fef2f2; border: 1.5px solid #fecaca;
+}
+.course-card-remove-btn:hover { background: #fee2e2; }

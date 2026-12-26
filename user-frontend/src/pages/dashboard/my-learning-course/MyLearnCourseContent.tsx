@@ -32,6 +32,9 @@ export default function MyLearnCourseContent() {
     const attempted = topics.filter(t => t.percentage !== null && t.percentage !== undefined);
     const avgScore = attempted.length ? Math.round(attempted.reduce((s, t) => s + (t.percentage || 0), 0) / attempted.length) : null;
     const progress = Math.round(course?.overallProgress || 0);
+    const similar = courseListData
+        .filter(c => c?._id !== course?._id && c?.courseName !== course?.courseName)
+        .slice(0, 4);
 
     const visible = topics
         .map((t, i) => ({ t, i }))
@@ -42,7 +45,7 @@ export default function MyLearnCourseContent() {
         <div className="mlc-page">
             {/* Breadcrumb */}
             <div className="mlc-breadcrumb">
-                <Link to="/my-learning" className="hover:text-[#7c3aed]">My Learning</Link>
+                <Link to="/my-learning" className="shrink-0 whitespace-nowrap hover:text-[#7c3aed]">My Learning</Link>
                 <span className="mx-1.5 text-gray-300">/</span>
                 <span className="truncate text-gray-700">{course?.courseName}</span>
             </div>
@@ -137,13 +140,13 @@ export default function MyLearnCourseContent() {
                 {/* Side column */}
                 <aside className="mlc-side">
                     {FEATURES.referEarn && course?.expireStatus && <ReferEarnList courseId={course?._id} />}
-                    {courseListData.length > 0 && (
+                    {similar.length > 0 && (
                         <div className="mlc-section">
                             <div className="mlc-section-title mb-3">Similar Courses</div>
                             <div className="flex flex-col gap-3">
-                                {courseListData.slice(0, 4).map((c, i) => (
-                                    <Link to="/home" key={i} className="mlc-similar">
-                                        <img src={c?.courseImages || "/course-img-dummy.png"} alt="" className="h-14 w-20 shrink-0 rounded-lg object-cover" />
+                                {similar.map((c, i) => (
+                                    <Link to={`/home?courseId=${c?._id}`} key={c?._id || i} className="mlc-similar">
+                                        <img src={c?.courseImages || "/course-img-dummy.png"} alt="" className="w-24 shrink-0 rounded-lg object-cover aspect-video" />
                                         <div className="min-w-0">
                                             <div className="line-clamp-2 text-sm font-semibold text-gray-800" title={c?.courseName}>{c?.courseName || "-"}</div>
                                             <div className="mt-0.5 flex items-center gap-1 text-xs text-gray-500"><CalenderGreyIcon /> {c?.courseValidity || 0} days</div>

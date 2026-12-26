@@ -1,143 +1,64 @@
 import { forwardRef } from "react";
-import IncorrectIcon from "@/svg/IncorrectIcon";
-import CorrectIcon from "@/svg/CorrectIcon";
-import NotAttemptedIcon from "@/svg/NotAttemptedIcon";
 import type { questionDetails } from "../hook/useCheckResult";
-import { Link } from "react-router";
+import type { ReviewFilter } from "../CheckResult";
 
 interface QuesListsProp {
     data: questionDetails[];
+    filter: ReviewFilter;
 }
 
-const QuesLists = forwardRef<(HTMLDivElement | null)[], QuesListsProp>(({ data }, ref) => {
+const LETTERS = ["A", "B", "C", "D", "E"];
+const STATUS_LABEL: Record<string, string> = { Correct: "Correct", Wrong: "Wrong", "Not Attempted": "Skipped" };
+
+const QuesLists = forwardRef<(HTMLDivElement | null)[], QuesListsProp>(({ data, filter }, ref) => {
+    const visible = data.map((q, idx) => ({ q, idx })).filter(({ q }) => filter === "all" || q?.status === filter);
+
+    if (data.length > 0 && visible.length === 0) {
+        return <div className="cr-empty">No questions in this filter.</div>;
+    }
+
     return (
-        <div className="check-result__question-list">
-            <div className="question-list__header">
-                <Link to={"/home"}>
-                    <img src="/brand-logo-wide.png" alt="logo" />
-                </Link>
-            </div>
-
-            <div className="question-list__container">
-                {data.length > 0 &&
-                    data.map((ques, idx) => (
-                        <div
-                            key={idx}
-                            ref={(el) => {
-                                if (ref && typeof ref !== "function") {
-                                    (ref as React.RefObject<(HTMLDivElement | null)[]>).current[
-                                        idx
-                                    ] = el;
-                                }
-                            }}
-                            className="ques-item-wrapper"
-                        >
-                            <div className="ques-item">
-                                <h4 className="ques-item__title">
-                                    <span>{idx + 1} :</span> {ques?.question}
-                                </h4>
-
-                                {ques?.questionImage && (
-                                    <img
-                                        src={ques?.questionImage}
-                                        alt="que-img"
-                                        className="ques-item__title-img"
-                                    />
-                                )}
-
-                                <ul className="ques-item__option-list">
-                                    {ques?.options.length > 0 &&
-                                        ques?.options.map((options, i) => (
-                                            <li
-                                                key={i}
-                                                className={`ques-item__option-list__item ${ques?.selectedAnswer?.key === options?.key
-                                                    ? "selected"
-                                                    : ""
-                                                    }`}
-                                            >
-                                                {options?.text || ""}
-                                                {options?.image && (
-                                                    <img
-                                                        src={options?.image}
-                                                        alt="option"
-                                                        className="ques-item__option-list__item-img"
-                                                    />
-                                                )}
-                                            </li>
-                                        ))}
-                                </ul>
-
-                                {ques?.status === "Wrong" &&
-                                    ques?.selectedAnswer?.key !== ques?.correctAnswer?.key ? (
-                                    <>
-                                        <div className="ques-item__incorrect">
-                                            <span>
-                                                <IncorrectIcon />
-                                            </span>
-                                            <span>Incorrect:</span>
-                                            <span className="value">
-                                                {ques?.selectedAnswer?.text || ""}
-                                                {ques?.selectedAnswer?.image && (
-                                                    <img
-                                                        src={ques?.selectedAnswer?.image}
-                                                        alt="correct-answer"
-                                                        className="correct-value-img"
-                                                    />
-                                                )}
-                                            </span>
-                                        </div>
-                                        <div className="ques-item__correct">
-                                            <span>
-                                                <CorrectIcon />
-                                            </span>
-                                            <span>Correct Answer is :</span>
-                                            <span className="value">
-                                                {ques?.correctAnswer?.text || ""}
-                                                {ques?.correctAnswer?.image && (
-                                                    <img
-                                                        src={ques?.correctAnswer?.image}
-                                                        alt="correct-answer"
-                                                        className="correct-value-img"
-                                                    />
-                                                )}
-                                            </span>
-                                        </div>
-                                    </>
-                                ) : ques?.status === "Correct" ? (
-                                    <div className="ques-item__correct">
-                                        <span>
-                                            <CorrectIcon />
-                                        </span>
-                                        <span>Correct :</span>
-                                        <span className="value">
-                                            {ques?.selectedAnswer?.text || ""}
-                                            {ques?.selectedAnswer?.image && (
-                                                <img
-                                                    src={ques?.selectedAnswer?.image}
-                                                    alt="correct-answer"
-                                                    className="correct-value-img"
-                                                />
-                                            )}
-                                        </span>
-                                    </div>
-                                ) : ques?.status === "Not Attempted" ? (
-                                    <div className="ques-item__not-attempted">
-                                        <span>
-                                            <NotAttemptedIcon />
-                                        </span>
-                                        <span>Not attempted </span>
-                                    </div>
-                                ) : (
-                                    ""
-                                )}
-                            </div>
-
-                            {idx !== data.length - 1 && (
-                                <div className="ques-item__divider"></div>
-                            )}
+        <div className="cr-list">
+            {visible.map(({ q: ques, idx }) => {
+                const statusKey = ques?.status === "Correct" ? "ok" : ques?.status === "Wrong" ? "bad" : "skip";
+                return (
+                    <article
+                        key={idx}
+                        ref={(el) => {
+                            if (ref && typeof ref !== "function") {
+                                (ref as React.RefObject<(HTMLDivElement | null)[]>).current[idx] = el as HTMLDivElement | null;
+                            }
+                        }}
+                        className={`cr-q cr-q-${statusKey}`}
+                    >
+                        <div className="cr-q-head">
+                            <span className="cr-q-no">Q{idx + 1}</span>
+                            <span className={`cr-badge cr-badge-${statusKey}`}>{STATUS_LABEL[ques?.status] || ques?.status}</span>
                         </div>
-                    ))}
-            </div>
+                        <h3 className="cr-q-text">{ques?.question}</h3>
+                        {ques?.questionImage && <img src={ques.questionImage} alt="question" className="cr-q-img" />}
+
+                        <ul className="cr-opts">
+                            {(ques?.options || []).map((opt, i) => {
+                                const isCorrect = opt?.key === ques?.correctAnswer?.key;
+                                const isSelected = opt?.key && opt?.key === ques?.selectedAnswer?.key;
+                                const cls = isCorrect ? "correct" : isSelected ? "wrong" : "";
+                                return (
+                                    <li key={i} className={`cr-opt ${cls}`}>
+                                        <span className="cr-opt-letter">{LETTERS[i] || i + 1}</span>
+                                        <span className="cr-opt-body">
+                                            {opt?.text && <span>{opt.text}</span>}
+                                            {opt?.image && <img src={opt.image} alt={`option ${LETTERS[i]}`} className="cr-opt-img" />}
+                                        </span>
+                                        {isCorrect && <span className="cr-opt-tag ok">{isSelected ? "Your answer ✓" : "Correct answer"}</span>}
+                                        {!isCorrect && isSelected && <span className="cr-opt-tag bad">Your answer ✗</span>}
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    </article>
+                );
+            })}
         </div>
     );
 });

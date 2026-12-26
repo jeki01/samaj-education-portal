@@ -1,6 +1,4 @@
 import { useAccount } from "@/context/account/AccountContext";
-import UserProfileFillIcon from "@/svg/UserProfileFillIcon";
-import PageTitle from "@/ui/page-title/PageTitle";
 import PersonalDetails from "./components/personal-details/PersonalDetails";
 import PlatformDetails from "./components/platform-details/PlatformDetails";
 import ReferEarn from "./components/refer-earn/ReferEarn";
@@ -41,7 +39,7 @@ export default function Profile() {
   return (
     <>
       <div className="profile-page">
-        <PageTitle text="Profile" Icon={<UserProfileFillIcon />} />
+        <div className="course-list-head" style={{ marginBottom: 12 }}><div><div className="course-list-title">My Profile</div><div className="course-list-subtitle">Manage your account and student details</div></div></div>
         <ProfileHeader profile={ProfileDetailsData} onCompleteClick={openStudentDetails} />
         <div className="profile-card">
           <PersonalDetails

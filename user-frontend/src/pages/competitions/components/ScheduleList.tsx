@@ -95,7 +95,7 @@ export default function ScheduleList({ scheduleListData, handleSetCurrTestDetail
                                                 className="cp-btn"
                                                 onPress={() => navigate(`/my-learning-test/competition/${item?._id}?id=${item?.testSeriesId}`)}
                                             >
-                                                {passed ? "Time over" : "Start test →"}
+                                                {passed ? `Opens at ${formatTimeIntoReadable(item?.scheduleTime) || "-"}` : "Start test →"}
                                             </Button>
                                         ) : (
                                             <button className="cp-btn" onClick={() => {

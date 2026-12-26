@@ -209,3 +209,4 @@
     .tp-side { display: block; width: 320px; flex-shrink: 0; position: sticky; top: 80px; }
     .tp-strip-wrap, .tp-mobile-submit { display: none; }
 }
+.tp-strip { padding: 6px; }

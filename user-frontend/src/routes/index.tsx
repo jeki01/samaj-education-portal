@@ -36,6 +36,7 @@ import PricingPlans from "@/pages/pricing-plans/PricingPlans";
 import PrivacyPolicy from "@/pages/privacy-policy/PrivacyPolicy";
 import TermCondition from "@/pages/term-condition/TermCondition";
 import LogoLoader from "@/ui/LogoLoader";
+import NotFound from "@/ui/not-found/NotFound";
 import { FEATURES } from "@/config/features";
 
 export default function Index() {
@@ -106,7 +107,7 @@ export default function Index() {
                 <Route path="/terms-and-conditions" element={<TermCondition />} />
                 <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             </Route>
-            <Route path="*" element={"404 Page not found"} />
+            <Route path="*" element={<NotFound />} />
         </Routes>
     )
 }

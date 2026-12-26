@@ -4,8 +4,18 @@ import UseTestResult from "./hook/useTestResult";
 import { ToastContainer } from "react-toastify";
 import { formatNumber } from "@/helper/global.helper";
 import { useEffect } from "react";
+
+const n = (v: unknown) => (Number.isFinite(Number(v)) ? Number(v) : 0);
+
+function verdict(p: number) {
+    if (p >= 90) return { emoji: "🏆", title: "Outstanding!", sub: "You have mastered this chapter." };
+    if (p >= 75) return { emoji: "🎉", title: "Great job!", sub: "A little more practice and you'll ace it." };
+    if (p >= 50) return { emoji: "👍", title: "Good effort!", sub: "Review the wrong answers and try again." };
+    return { emoji: "💪", title: "Keep practising!", sub: "Check the answers, revise and retake the test." };
+}
+
 export default function TestResult() {
-    const { testResultDetails, slug } = UseTestResult();
+    const { testResultDetails: r, slug } = UseTestResult();
     const [searchParams, setSearchParams] = useSearchParams();
     const type = searchParams.get("type");
 
@@ -14,69 +24,64 @@ export default function TestResult() {
             setSearchParams({ type: "complimentary" });
         }
     }, [type])
+
+    const pct = Math.max(0, Math.min(100, n(r?.percentage)));
+    const correct = n(r?.correct), wrong = n(r?.wrong), maxMark = n(r?.maximumMark), neg = n(r?.negativeMark);
+    const skipped = r?.skipped != null ? n(r.skipped) : Math.max(0, n(r?.totalQuestions) - correct - wrong);
+    const v = verdict(pct);
+    const tone = pct >= 75 ? "green" : pct >= 40 ? "amber" : "red";
+    const isCompetition = slug?.courseId === "competition";
+
+    const checkUrl = `/check-result/${slug?.attemptId}/${slug?.courseId}/${slug?.topicId}${type === "complimentary" ? "?type=complimentary" : ""}`;
+    const backUrl = type === "complimentary" ? `/complimentary/${slug?.courseId}` : isCompetition ? "/competitions" : `/my-learning/${slug?.courseId}`;
+
     return (
-        <>
-            {/* Head */}
-            <div className="flex items-center justify-between mt-8 mx-12" style={{ zIndex: 2 }}>
-                <div className="flex items-center gap-x-4">
-                    <img src="/brand-logo.svg" alt="logo" className="h-[45px]" />
-                </div>
-                {/* <button className="close-modal-btn--screen--one" onClick={handleRedirectToTopicDetails}>
-                    <CloseMenuIcon />
-                </button> */}
-            </div>
-            {/* Body */}
-            <div className="connectivity-body result-score-card h-[417px] bg-[#F7F1FF] border border-[#9533FB] rounded-[50px] px-4 mb-12 mt-20 flex justify-between items-center pl-12 w-[90%] mx-auto">
-                <div className="md:w-[741px]1 p-8 result-score-detail-box">
-                    <div className="flex justify-between flex-col">
-                        <div className="flex items-center gap-x-4">
-                            {/* <div className="icon-box">
-                                <ScoredIcon />
-                            </div> */}
-                            <div className="text-[#32324D] text-[24px] font-bold score-title">You’ve scored</div>
-                        </div>
-                        <div className="text-[#6633CC] mt-2 font-bold text-[30px] bg-[#F7F1FF66] border border-[#6633CC] rounded-[12px] w-[142px] text-center score-val score--percentage">{formatNumber(testResultDetails?.percentage)} %</div>
-                    </div>
-                    {/* <div className="h-[1px] bg-[#D5D7D9] w-full my-8 result-score-divider"></div> */}
-                    {/* <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-x-4">
-                            <div className="icon-box">
-                                <CorrectAnswerIcon />
+        <div className="tr-page">
+            <header className="tr-header">
+                <Link to="/home"><img src="/brand-logo-wide.png" alt="Panchal Pragati" className="tr-logo" /></Link>
+            </header>
+
+            <main className="tr-main">
+                <section className="tr-card">
+                    <div className="tr-hero">
+                        <div className={`tr-ring tr-${tone}`} style={{ ["--p" as string]: `${pct}` }}>
+                            <div className="tr-ring-inner">
+                                <span className="tr-ring-val">{formatNumber(pct)}%</span>
+                                <span className="tr-ring-label">Score</span>
                             </div>
-                            <div className="text-[#32324D] text-[24px] font-bold score-title">Correct Answers</div>
                         </div>
-                        <div className="text-[#259800] text-[30px] font-bold score-val">{testResultDetails?.correct}</div>
-                    </div>
-                    <div className="h-[1px] bg-[#D5D7D9] w-full my-8 result-score-divider"></div>
-                    <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-x-4">
-                            <div className="icon-box">
-                                <IncorrectAnswerIcon />
-                            </div>
-                            <div className="text-[#32324D] text-[24px] font-bold score-title">Incorrect Answers</div>
+                        <div className="tr-verdict">
+                            <div className="tr-verdict-emoji">{v.emoji}</div>
+                            <h1 className="tr-verdict-title">{v.title}</h1>
+                            <p className="tr-verdict-sub">{v.sub}</p>
+                            {r?.courseId?.courseName && <p className="tr-course">{r.courseId.courseName}</p>}
                         </div>
-                        <div className="text-[#E31D1C] text-[30px] font-bold score-val">{testResultDetails?.wrong}</div>
-                    </div> */}
-                    <div className="w-full pr-4 mt-4 score-breakdown">
-                        <div className="font-medium text-[#727272] md:text-[18px] text-[14px]">Scores Calculation:</div>
-                        <div className="font-medium text-[#727272] md:text-[18px] text-[14px]">Your correct answers <span className="text-[#259800]">{testResultDetails?.correct}</span>, so you’ve got {testResultDetails?.correct} x {testResultDetails?.maximumMark} = {formatNumber(testResultDetails?.correct * testResultDetails?.maximumMark)} marks</div>
-                        <div className="font-medium text-[#727272] md:text-[18px] text-[14px]">Your incorrect answers <span className="text-[#E31D1C]">{testResultDetails?.wrong}</span>, so there is negative marking of {testResultDetails?.wrong} x {testResultDetails?.negativeMark} = {formatNumber(testResultDetails?.wrong * testResultDetails?.negativeMark)} marks</div>
-                        <div className="font-medium text-[#727272] md:text-[18px] text-[14px] score-breakdown--final-percentage">So you scored {formatNumber(testResultDetails?.totalScore)} out of {(testResultDetails?.totalMarks)}, which resulted in <span className="text-[#9533FB]">{testResultDetails?.percentage}%</span> </div>
                     </div>
+
+                    <div className="tr-stats">
+                        <div className="tr-stat tr-stat-green"><span>{correct}</span>Correct</div>
+                        <div className="tr-stat tr-stat-red"><span>{wrong}</span>Wrong</div>
+                        <div className="tr-stat tr-stat-gray"><span>{skipped}</span>Skipped</div>
+                        <div className="tr-stat tr-stat-violet"><span>{formatNumber(n(r?.totalScore))}<small>/{n(r?.totalMarks)}</small></span>Marks</div>
+                    </div>
+
+                    <details className="tr-calc">
+                        <summary>How is my score calculated?</summary>
+                        <ul>
+                            <li>Correct: {correct} × {maxMark} = <b>{formatNumber(correct * maxMark)}</b> marks</li>
+                            <li>Negative: {wrong} × {neg} = <b>−{formatNumber(wrong * neg)}</b> marks</li>
+                            <li>Total: <b>{formatNumber(n(r?.totalScore))}</b> out of {n(r?.totalMarks)} = <b>{formatNumber(pct)}%</b></li>
+                        </ul>
+                    </details>
+                </section>
+
+                <div className="tr-actions">
+                    <Link to={checkUrl} className="tr-btn tr-btn-primary">Review answers</Link>
+                    {!isCompetition && <Link to={backUrl} className="tr-btn tr-btn-outline">Back to course</Link>}
+                    <Link to="/home" className="tr-btn tr-btn-ghost">Home</Link>
                 </div>
-                <img src="/instruction-banner.svg" alt="image" className="result-score-card-img" />
-            </div>
-            {/* Bottom */}
-            <div className="w-full flex flex-wrap justify-center items-center gap-y-4 gap-x-8 px-4 my-learning-test-result-cta-base">
-                {/*TODO : dynamic ids  */}
-                <Link to={type === "complimentary" ? `/check-result/${slug?.attemptId}/${slug?.courseId}/${slug?.topicId}?type=complimentary` : `/check-result/${slug?.attemptId}/${slug?.courseId}/${slug?.topicId}`} className="common-btn-ui !w-fit whitespace-nowrap px-4 min-w-[150px]">Check Result</Link>
-                {
-                    slug?.courseId !== "competition" &&
-                    <Link to={type === "complimentary" ? `/complimentary${slug?.courseId ? `/${slug?.courseId}` : ""}` : slug?.courseId === "competition" ? `/competitions` : `/my-learning${slug?.courseId ? `/${slug?.courseId}` : ""}`} className="common-btn-ui !w-fit whitespace-nowrap px-4 min-w-[150px]">Keep Leaning</Link>
-                }
-                <Link to={"/home"} className="common-btn-ui !w-fit whitespace-nowrap px-4 min-w-[150px]">Home</Link>
-            </div>
+            </main>
             <ToastContainer />
-        </>
+        </div>
     )
 }

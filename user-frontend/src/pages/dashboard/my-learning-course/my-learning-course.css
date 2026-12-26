@@ -437,3 +437,10 @@
 
     &:hover { border-color: #c4b5fd; }
 }
+
+/* hero image: never crop the course banner (it carries text) */
+.mlc-hero-img { aspect-ratio: 16 / 9; object-fit: cover; }
+@media screen and (min-width:768px) {
+    .mlc-hero { align-items: stretch; }
+    .mlc-hero-img { width: 44%; min-height: 0; height: auto; aspect-ratio: 16 / 9; align-self: center; object-fit: contain; background: transparent; margin: 16px 0 16px 16px; border-radius: 14px; }
+}
