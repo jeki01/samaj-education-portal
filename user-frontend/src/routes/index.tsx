@@ -70,8 +70,9 @@ export default function Index() {
                         : accountMode === "exam" ? <HomePage />
                         : <Navigate to="/overview" replace />
                     } />
-                    <Route path="/complimentary" element={<Complimentary />} />
-                    <Route path="/complimentary/:courseId" element={<ComplimentaryCourseDetails />} />
+                    {FEATURES.complimentary && <Route path="/complimentary" element={<Complimentary />} />}
+                    {FEATURES.complimentary && <Route path="/complimentary/:courseId" element={<ComplimentaryCourseDetails />} />}
+                    {!FEATURES.complimentary && <Route path="/complimentary/*" element={<Navigate to="/home" replace />} />}
                     <Route path="/wishlist" element={<WishlistPage />} />
                     <Route path="/competitions" element={<CompetitionPage />} />
                     <Route path="/competitions/chat/:testId" element={<Chat />} />

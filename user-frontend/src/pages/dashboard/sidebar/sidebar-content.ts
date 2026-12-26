@@ -29,12 +29,12 @@ export const examPrepNavbar = [
         Icon: CogIcon,
         subLink: []
     },
-    {
+    ...(FEATURES.complimentary ? [{
         name: "Complimentary",
         link: "/complimentary",
         Icon: MyLearningIcon,
         subLink: []
-    }
+    }] : []),
 ]
 
 export const skillPrepNavbar = [

@@ -3,13 +3,15 @@ import "./home-page.css";
 import CourseList from "./components/course-list/CourseList";
 import HomeThemeProvider from "./hook/HomeThemeProvider";
 import { Link } from "react-router";
+import { FEATURES } from "@/config/features";
 import UseProfileDetails from "../profile/hooks/useProfileDetails";
 import { getProfileCompletion, type StudentProfileLike } from "@/constants/student-profile";
 
 const QUICK_LINKS = [
   { to: "/my-learning", icon: "📚", title: "My Learning", sub: "Continue your tests", tone: "violet" },
   { to: "/competitions", icon: "🏆", title: "Competitions", sub: "Compete & win", tone: "amber" },
-  { to: "/complimentary", icon: "🎁", title: "Complimentary", sub: "Free resources", tone: "pink" },
+  ...(FEATURES.complimentary ? [{ to: "/complimentary", icon: "🎁", title: "Complimentary", sub: "Free resources", tone: "pink" }] : []),
+  { to: "/wishlist", icon: "💜", title: "Wishlist", sub: "Saved courses", tone: "pink" },
   { to: "/profile", icon: "👤", title: "My Profile", sub: "Update your details", tone: "teal" },
 ];
 
