@@ -1,38 +1,29 @@
-import { Divider } from "@heroui/react";
 import { useContext } from "react";
 import { SkillLearnContext } from "./context/SkillLearnContext";
 
 export default function AssessmentTab() {
     const { handleTakeAssessment, assessmentScore, courseDetails } = useContext(SkillLearnContext);
+    const attempted = assessmentScore?.percentage !== null && assessmentScore?.percentage !== undefined;
+    const pct = Math.round(Number(assessmentScore?.percentage) || 0);
+    const total = courseDetails?.assessment?.length || 0;
     return (
-        <div>
-            <div className="border border-[#9533FB] rounded-lg p-4">
-                <div className="flex items-center gap-2">
-                    <div className="bg-[#F7F1FF] p-1 rounded-md text-[14px] px-2">Assessment</div>
-                    <div className="bg-[#F7F1FF] p-1 rounded-md text-[14px] px-2">Status : {assessmentScore?.percentage !== null ? "Completed" : "-"}</div>
+        <div className="skc-panel skc-assess">
+            <div className="skc-assess-head">
+                <div>
+                    <div className="skc-assess-title">Final assessment</div>
+                    <div className="skc-assess-sub">Answer {total} questions to test what you learnt. Score well to unlock your certificate.</div>
                 </div>
-                <Divider className="my-4 bg-[#9533FB]" />
-                <div className="font-semibold">Course 1</div>
-                <div className="flex flex-wrap justify-center items-center gap-4 my-4">
-                    <div className="min-w-[190px] border-t border-[#9533FB] min-h-[80px] py-1 px-4 shadow-[0_0px_2px_0px_#00000033] rounded-md flex flex-col justify-around items-center">
-                        <div className="text-[14px]">Questions</div>
-                        <div className="text-[14px] font-medium text-[#9533FB]">{courseDetails?.assessment.length}</div>
-                    </div>
-                    <div className="min-w-[190px] border-t border-[#9533FB] min-h-[80px] py-1 px-4 shadow-[0_0px_2px_0px_#00000033] rounded-md flex flex-col justify-around items-center">
-                        <div className="text-[14px]">Assessment Time</div>
-                        <div className="text-[14px] font-medium text-[#9533FB]">30 Mins</div>
-                    </div>
-                    <div className="min-w-[190px] border-t border-[#9533FB] min-h-[80px] py-1 px-4 shadow-[0_0px_2px_0px_#00000033] rounded-md flex flex-col justify-around items-center">
-                        <div className="text-[14px]">Your Scores</div>
-                        <div className="text-[14px] font-medium text-[#9533FB]">{assessmentScore?.percentage !== null ? `${assessmentScore?.percentage}%` : "NA"}</div>
-                    </div>
-                </div>
+                <span className={`cr-badge ${attempted ? "cr-badge-ok" : "cr-badge-skip"}`}>{attempted ? "Attempted" : "Not attempted"}</span>
             </div>
-            <div className="flex justify-center mt-12">
-                <button type="button" onClick={handleTakeAssessment} className="text-[14px] w-full max-w-[363px] rounded-md text-white font-medium bg-[linear-gradient(180deg,#A674F9,#7235D8)] py-1 px-4">
-                    {assessmentScore?.percentage !== null ? "Retake Assessment" : "Take Assessment"}
-                </button>
+            <div className="tr-stats" style={{ marginTop: 16 }}>
+                <div className="tr-stat tr-stat-violet"><span>{total}</span>Questions</div>
+                <div className="tr-stat tr-stat-gray"><span>30</span>Minutes</div>
+                <div className={`tr-stat ${attempted ? (pct >= 50 ? "tr-stat-green" : "tr-stat-red") : "tr-stat-gray"}`}><span>{attempted ? `${pct}%` : "–"}</span>Your score</div>
+                <div className="tr-stat tr-stat-gray"><span>No</span>Negative marks</div>
             </div>
+            <button type="button" disabled={total === 0} onClick={handleTakeAssessment} className="tp-btn tp-btn-primary tp-btn-submit" style={{ marginTop: 18 }}>
+                {attempted ? "Retake assessment" : "Start assessment →"}
+            </button>
         </div>
     )
 }

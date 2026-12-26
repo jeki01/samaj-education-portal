@@ -6,6 +6,7 @@ import { toast } from "react-toastify";
 
 export default function useSkillMyLearning() {
     const [skillPurchasedCourseList, setSkillPurchasedCourseList] = useState<SkillPurchasedCoursesI[]>([]);
+    const [loading, setLoading] = useState(true);
 
     async function handleGetPurchasedCourses() {
         try {
@@ -13,8 +14,15 @@ export default function useSkillMyLearning() {
             setSkillPurchasedCourseList(resp?.data?.data || []);
         } catch (error) {
             const err = error as ErrResp;
-            toast.error(err?.response?.data?.message);
-            checkAuthUserHelper(err);
+            // the API answers 404 when the user has no bundle yet: that is an empty list, not an error
+            if (err?.response?.status === 404) {
+                setSkillPurchasedCourseList([]);
+            } else {
+                toast.error(err?.response?.data?.message);
+                checkAuthUserHelper(err);
+            }
+        } finally {
+            setLoading(false);
         }
     }
 
@@ -24,7 +32,8 @@ export default function useSkillMyLearning() {
 
 
     return {
-        skillPurchasedCourseList
+        skillPurchasedCourseList,
+        loading
     }
 }
 
@@ -32,6 +41,7 @@ interface SkillPurchasedCoursesI {
     _id: string;
     SkillcourseImages: string;
     SkillName: string;
+    status?: number;
     bundle: {
         bundleId: string;
         bundleName: string;

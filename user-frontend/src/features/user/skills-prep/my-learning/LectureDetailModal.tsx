@@ -6,28 +6,30 @@ import { SkillLearnContext } from "./context/SkillLearnContext";
 
 export default function LectureDetailModal({ isOpen, onOpenChange }: LectureDetailModalProp) {
     const { courseDetails, lectureDetails, handleMarkAsRead } = useContext(SkillLearnContext);
+    const live = courseDetails?.lectures?.find(l => l?._id === lectureDetails?._id);
+    const done = Boolean(live?.isReadLecture ?? lectureDetails?.isReadLecture);
     return (
-        <Modal isOpen={isOpen} onOpenChange={onOpenChange} disableAnimation size="5xl">
+        <Modal isOpen={isOpen} onOpenChange={onOpenChange} size="4xl" scrollBehavior="inside" placement="center"
+            classNames={{ base: "max-h-[92vh] m-2 sm:m-0", body: "px-4 sm:px-6 pb-4" }}>
             <ModalContent>
-                {() => (
+                {(onClose) => (
                     <>
-                        <ModalHeader className="flex flex-col gap-1 border-b border-[#9533FB]">
-                            {`${courseDetails?.SkillName} > ${lectureDetails?.name}`}
+                        <ModalHeader className="flex flex-col gap-0.5 border-b border-[#efe7ff] pr-12">
+                            <span className="text-xs font-semibold text-[#7c3aed] truncate">{courseDetails?.SkillName}</span>
+                            <span className="text-[17px] font-extrabold text-[#1f1147] leading-snug">{lectureDetails?.name}</span>
                         </ModalHeader>
                         <ModalBody>
-                            <div className="p-4 overflow-y-auto h-[400px] [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-track]:bg-slate-100 [&::-webkit-scrollbar-thumb]:bg-[#7433DA]">
-                                <div className="[&>p]:text-[14px] [&>p]:leading-[20px] [&>p]:mb-2 [&>ul]:text-[14px] [&>ol]:text-[14px] [&>ol]:mb-2 [&>ul]:mb-2 [&>ol]:list-decimal [&>ul]:list-disc [&>ol]:pl-4 [&>ul]:pl-4">
-                                    {lectureDetails?.about ? parse(lectureDetails?.about) : "NA"}
-                                </div>
-                                <div className="h-[300px] mb-4">
-                                    {
-                                        lectureDetails?.link &&
-                                        <VideoEmbed url={lectureDetails?.link} />
-                                    }
-                                </div>
-                                <div>
-                                    <button type="button" onClick={() => handleMarkAsRead("lecture")} className="w-full text-[14px] rounded-lg text-white font-medium bg-[linear-gradient(180deg,#A674F9,#7235D8)] py-2 px-4">Mark as Completed</button>
-                                </div>
+                            {lectureDetails?.link && (
+                                <div className="skc-video"><VideoEmbed url={lectureDetails.link} /></div>
+                            )}
+                            <div className="skc-notes">
+                                {lectureDetails?.about ? parse(lectureDetails.about) : <p>Notes will be added soon.</p>}
+                            </div>
+                            <div className="skc-modal-actions">
+                                <button type="button" onClick={onClose} className="tp-btn tp-btn-ghost">Close</button>
+                                <button type="button" disabled={done} onClick={() => handleMarkAsRead("lecture")} className="tp-btn tp-btn-primary">
+                                    {done ? "✓ Completed" : "Mark as completed"}
+                                </button>
                             </div>
                         </ModalBody>
                     </>
