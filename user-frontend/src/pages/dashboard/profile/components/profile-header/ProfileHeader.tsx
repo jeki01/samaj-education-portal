@@ -50,18 +50,18 @@ export default function ProfileHeader({ profile, onCompleteClick }: ProfileHeade
                     {percent < 100 ? (
                         <>
                             <div className="mt-2 text-xs text-white/80 line-clamp-2" title={missing.join(", ")}>
-                                Baaki: {missing.slice(0, 3).join(", ")}{missing.length > 3 ? ` +${missing.length - 3}` : ""}
+                                Missing: {missing.slice(0, 3).join(", ")}{missing.length > 3 ? ` +${missing.length - 3}` : ""}
                             </div>
                             <button
                                 type="button"
                                 onClick={onCompleteClick}
                                 className="mt-3 w-full rounded-lg bg-white py-2 text-sm font-semibold text-[#6d28d9] transition hover:bg-white/90"
                             >
-                                Profile पूरी करें →
+                                Complete your profile →
                             </button>
                         </>
                     ) : (
-                        <div className="mt-2 text-xs text-green-200">✓ Aapki profile poori hai</div>
+                        <div className="mt-2 text-xs text-green-200">✓ Your profile is complete</div>
                     )}
                 </div>
             </div>

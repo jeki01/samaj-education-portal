@@ -45,9 +45,9 @@ const StudentDetails = forwardRef<HTMLDivElement, StudentDetailsProps>(function 
 
     function validate() {
         const e: typeof errors = {};
-        if (form.whatsappNo && !/^\d{10}$/.test(form.whatsappNo)) e.whatsappNo = "10 digit number daalein";
-        if (form.dateOfBirth && new Date(form.dateOfBirth) > new Date()) e.dateOfBirth = "Sahi janm tithi chunein";
-        if (!form.currentClass) e.currentClass = "Class chunein";
+        if (form.whatsappNo && !/^\d{10}$/.test(form.whatsappNo)) e.whatsappNo = "Enter a 10-digit number";
+        if (form.dateOfBirth && new Date(form.dateOfBirth) > new Date()) e.dateOfBirth = "Enter a valid date of birth";
+        if (!form.currentClass) e.currentClass = "Please select your class";
         setErrors(e);
         return Object.keys(e).length === 0;
     }
@@ -58,11 +58,11 @@ const StudentDetails = forwardRef<HTMLDivElement, StudentDetailsProps>(function 
         try {
             const payload = { ...form, stream: needsStream(form.currentClass) ? form.stream : "" };
             await handleUpdateStudentDetails(payload);
-            toast.success("Details save ho gayi!");
+            toast.success("Details saved successfully");
             setIsEdit(false);
             getProfileDetails();
         } catch (error) {
-            toast.error((error as ErrResp)?.response?.data?.message || "Save nahi ho paya");
+            toast.error((error as ErrResp)?.response?.data?.message || "Could not save details");
         } finally {
             setSaving(false);
         }
@@ -78,8 +78,8 @@ const StudentDetails = forwardRef<HTMLDivElement, StudentDetailsProps>(function 
         <div ref={ref} className="profile-card scroll-mt-4">
             <div className="profile-card-head">
                 <div>
-                    <div className="profile-card-title">🎓 Padhai aur parivaar ki jaankari</div>
-                    <div className="profile-card-sub">Isse hum aapke liye sahi course aur test suggest kar payenge</div>
+                    <div className="profile-card-title">🎓 Education & Family Details</div>
+                    <div className="profile-card-sub">Helps us recommend the right courses and tests for you</div>
                 </div>
                 {!isEdit && (
                     <button type="button" onClick={() => setIsEdit(true)} className="profile-edit-btn">✎ Edit</button>
@@ -107,52 +107,52 @@ const StudentDetails = forwardRef<HTMLDivElement, StudentDetailsProps>(function 
                             <div className="mt-2 flex flex-wrap gap-2">
                                 {profile.subjects.map(s => <span key={s} className="profile-chip profile-chip-on">{s}</span>)}
                             </div>
-                        ) : <div className="profile-info-empty">Abhi nahi bhara</div>}
+                        ) : <div className="profile-info-empty">Not added yet</div>}
                     </div>
                 </>
             ) : (
                 <>
-                    <div className="profile-form-section">Padhai</div>
+                    <div className="profile-form-section">Education</div>
                     <div className="profile-form-grid">
                         <Field label="Class *" error={errors.currentClass}>
                             <select value={form.currentClass} onChange={e => set("currentClass", e.target.value)} className="profile-input">
-                                <option value="">Class chunein</option>
+                                <option value="">Select class</option>
                                 {CLASS_OPTIONS.map(o => <option key={o}>{o}</option>)}
                             </select>
                         </Field>
                         <Field label="Board">
                             <select value={form.board} onChange={e => set("board", e.target.value)} className="profile-input">
-                                <option value="">Board chunein</option>
+                                <option value="">Select board</option>
                                 {BOARD_OPTIONS.map(o => <option key={o}>{o}</option>)}
                             </select>
                         </Field>
                         <Field label="Medium">
                             <select value={form.medium} onChange={e => set("medium", e.target.value)} className="profile-input">
-                                <option value="">Medium chunein</option>
+                                <option value="">Select medium</option>
                                 {MEDIUM_OPTIONS.map(o => <option key={o}>{o}</option>)}
                             </select>
                         </Field>
                         {showStream && (
                             <Field label="Stream">
                                 <select value={form.stream} onChange={e => set("stream", e.target.value)} className="profile-input">
-                                    <option value="">Stream chunein</option>
+                                    <option value="">Select stream</option>
                                     {STREAM_OPTIONS.map(o => <option key={o}>{o}</option>)}
                                 </select>
                             </Field>
                         )}
-                        <Field label="School / College ka naam">
+                        <Field label="School / College name">
                             <input value={form.schoolName} maxLength={120} onChange={e => set("schoolName", e.target.value)} className="profile-input" placeholder="e.g. Govt. Sr. Sec. School, Banswara" />
                         </Field>
                         <Field label="Career goal">
                             <select value={form.careerGoal} onChange={e => set("careerGoal", e.target.value)} className="profile-input">
-                                <option value="">Aage kya banna chahte hain?</option>
+                                <option value="">What do you want to become?</option>
                                 {CAREER_OPTIONS.map(o => <option key={o}>{o}</option>)}
                             </select>
                         </Field>
                     </div>
 
                     <div className="mt-4">
-                        <div className="profile-info-label">Favourite subjects (ek ya zyada chunein)</div>
+                        <div className="profile-info-label">Favourite subjects (select one or more)</div>
                         <div className="mt-2 flex flex-wrap gap-2">
                             {SUBJECT_OPTIONS.map(s => (
                                 <button type="button" key={s} onClick={() => toggleSubject(s)}
@@ -163,24 +163,24 @@ const StudentDetails = forwardRef<HTMLDivElement, StudentDetailsProps>(function 
                         </div>
                     </div>
 
-                    <div className="profile-form-section mt-6">Vyaktigat aur parivaar</div>
+                    <div className="profile-form-section mt-6">Personal & Family</div>
                     <div className="profile-form-grid">
                         <Field label="Gender">
                             <select value={form.gender} onChange={e => set("gender", e.target.value)} className="profile-input">
-                                <option value="">Chunein</option>
+                                <option value="">Select</option>
                                 {GENDER_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
                             </select>
                         </Field>
                         <Field label="Date of birth" error={errors.dateOfBirth}>
                             <input type="date" value={form.dateOfBirth} max={new Date().toISOString().slice(0, 10)} onChange={e => set("dateOfBirth", e.target.value)} className="profile-input" />
                         </Field>
-                        <Field label="Pita ka naam (Father's name)">
+                        <Field label="Father's name">
                             <input value={form.fatherName} maxLength={80} onChange={e => set("fatherName", e.target.value)} className="profile-input" placeholder="Father's name" />
                         </Field>
                         <Field label="WhatsApp number" error={errors.whatsappNo}>
                             <input inputMode="numeric" value={form.whatsappNo} maxLength={10} onChange={e => set("whatsappNo", e.target.value.replace(/\D/g, ""))} className="profile-input" placeholder="10 digit mobile number" />
                         </Field>
-                        <Field label="Gaon / Kasba (Village / Town)">
+                        <Field label="Village / Town">
                             <input value={form.village} maxLength={80} onChange={e => set("village", e.target.value)} className="profile-input" placeholder="Village / Town" />
                         </Field>
                     </div>
@@ -201,7 +201,7 @@ function Info({ label, value }: { label: string, value?: string }) {
     return (
         <div className="profile-info-item">
             <div className="profile-info-label">{label}</div>
-            {value ? <div className="profile-info-value">{value}</div> : <div className="profile-info-empty">Abhi nahi bhara</div>}
+            {value ? <div className="profile-info-value">{value}</div> : <div className="profile-info-empty">Not added yet</div>}
         </div>
     );
 }

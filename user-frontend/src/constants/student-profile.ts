@@ -18,9 +18,9 @@ export const STREAM_OPTIONS = [
 ];
 
 export const GENDER_OPTIONS = [
-    { value: "Male", label: "Male / पुरुष" },
-    { value: "Female", label: "Female / महिला" },
-    { value: "Other", label: "Other / अन्य" },
+    { value: "Male", label: "Male" },
+    { value: "Female", label: "Female" },
+    { value: "Other", label: "Other" },
 ];
 
 export const SUBJECT_OPTIONS = [

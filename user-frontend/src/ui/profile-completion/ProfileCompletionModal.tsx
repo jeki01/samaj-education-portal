@@ -54,9 +54,9 @@ export default function ProfileCompletionModal() {
                     <div className="rounded-t-xl bg-gradient-to-br from-[#4c1d95] via-[#6d28d9] to-[#a21caf] px-6 pb-6 pt-7 text-center text-white">
                         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-white/20 text-3xl">🎓</div>
                         <div className="mt-3 text-xl font-bold">
-                            {state.name ? `Namaste ${state.name}!` : "Namaste!"}
+                            {state.name ? `Hi ${state.name}!` : "Hi there!"}
                         </div>
-                        <div className="mt-1 text-sm text-white/85">Apni profile poori karein, taaki hum aapke liye sahi course aur test suggest kar sakein.</div>
+                        <div className="mt-1 text-sm text-white/85">Complete your profile so we can recommend the right courses and tests for you.</div>
                     </div>
                     <div className="px-6 pb-6 pt-5">
                         <div className="flex items-center justify-between text-sm">
@@ -68,18 +68,18 @@ export default function ProfileCompletionModal() {
                         </div>
                         {state.missing.length > 0 && (
                             <div className="mt-4">
-                                <div className="text-xs font-semibold uppercase tracking-wide text-gray-500">Abhi baaki hai</div>
+                                <div className="text-xs font-semibold uppercase tracking-wide text-gray-500">Still missing</div>
                                 <div className="mt-2 flex flex-wrap gap-2">
                                     {state.missing.slice(0, 6).map(m => (
                                         <span key={m} className="rounded-full border border-purple-200 bg-purple-50 px-2.5 py-1 text-xs text-purple-700">{m}</span>
                                     ))}
-                                    {state.missing.length > 6 && <span className="px-1 py-1 text-xs text-gray-500">+{state.missing.length - 6} aur</span>}
+                                    {state.missing.length > 6 && <span className="px-1 py-1 text-xs text-gray-500">+{state.missing.length - 6} more</span>}
                                 </div>
                             </div>
                         )}
                         <div className="mt-6 flex gap-3">
-                            <button type="button" onClick={later} className="flex-1 rounded-lg bg-gray-100 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-200">Baad mein</button>
-                            <button type="button" onClick={complete} className="flex-[2] rounded-lg bg-gradient-to-r from-[#7c3aed] to-[#a21caf] py-2.5 text-sm font-semibold text-white hover:opacity-95">Profile पूरी करें →</button>
+                            <button type="button" onClick={later} className="flex-1 rounded-lg bg-gray-100 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-200">Later</button>
+                            <button type="button" onClick={complete} className="flex-[2] rounded-lg bg-gradient-to-r from-[#7c3aed] to-[#a21caf] py-2.5 text-sm font-semibold text-white hover:opacity-95">Complete profile →</button>
                         </div>
                     </div>
                 </ModalBody>

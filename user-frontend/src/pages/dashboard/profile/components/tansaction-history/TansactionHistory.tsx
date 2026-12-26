@@ -12,7 +12,7 @@ export default function TansactionHistory({ tnxList }: TransactionHistory) {
                     {
                         tnxList.length === 0 && (
                             <div className="rounded-xl border border-dashed border-purple-200 bg-purple-50/50 p-6 text-center text-sm text-gray-500">
-                                Abhi koi transaction nahi hai
+                                No transactions yet
                             </div>
                         )
                     }

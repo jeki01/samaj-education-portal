@@ -186,3 +186,58 @@
 .account-switch-base .type-box-title {
     font-size: 18px;
 }
+
+/* ---- Sidebar refresh ---- */
+.sidebar__section__label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #a78bfa;
+    padding: 0 .5rem;
+    margin-bottom: .25rem;
+
+    @media screen and (max-width:768px) {
+        padding: 0 20px;
+    }
+}
+
+.sidebar__bottom {
+    border-top: 1px solid #e9dcff;
+    padding-top: 1rem;
+}
+
+.sidebar__mode__card {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    width: 100%;
+    text-align: left;
+    background: #fff;
+    border: 1px solid #e9dcff;
+    border-radius: 12px;
+    padding: .6rem .7rem;
+    box-shadow: 0 2px 8px rgba(149, 51, 251, .08);
+    transition: border-color .15s, box-shadow .15s;
+
+    &:hover {
+        border-color: #c4b5fd;
+        box-shadow: 0 4px 14px rgba(149, 51, 251, .15);
+    }
+
+    @media screen and (max-width:768px) {
+        width: calc(100% - 40px);
+        margin-left: 20px;
+    }
+}
+
+.sidebar__mode__icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    background: #f5f3ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
