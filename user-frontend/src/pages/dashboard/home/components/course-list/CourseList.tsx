@@ -4,10 +4,11 @@ import UseSelectExam from "@/pages/select-exam/useSelectExam";
 import { Select, SelectItem } from "@heroui/react";
 import MultiSelectTickIcon from "@/svg/MultiSelectTickIcon";
 import UseHomeDetails from "../../hook/useHomeDetails";
+import { CardSkeleton } from "@/ui/skeleton/Skeleton";
 
 export default function CourseList() {
     const { ExamListData, handleSelectionChange, handleSubCategory, SubCategoryList, selectedKeys: selectedCategory } = UseSelectExam();
-    const { courseListData, getCourseList, walletPrice, isRefer } = UseHomeDetails();
+    const { courseListData, getCourseList, walletPrice, isRefer, loading } = UseHomeDetails();
     return (
         <>
             <div className="course-list-base">
@@ -95,7 +96,7 @@ export default function CourseList() {
                 </div>
                 {/* list */}
                 <div className="course-list-box">
-                    {courseListData.length > 0 ? courseListData.map((courseItem, i) => (
+                    {loading ? <CardSkeleton count={4} /> : courseListData.length > 0 ? courseListData.map((courseItem, i) => (
                         <CourseCard
                             key={i}
                             course={courseItem}

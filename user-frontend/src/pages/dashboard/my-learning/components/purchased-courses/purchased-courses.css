@@ -89,3 +89,9 @@
     font-size: 13px; font-weight: 700; color: #fff;
     background: linear-gradient(90deg, #7c3aed, #a21caf);
 }
+
+/* win over the old flex rule leaked from complimentary-courses.css */
+.course-list-base .my-learn-list-box { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: .75rem; }
+@media screen and (min-width: 480px) { .course-list-base .my-learn-list-box { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media screen and (min-width: 768px) { .course-list-base .my-learn-list-box { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; } }
+@media screen and (min-width: 1280px) { .course-list-base .my-learn-list-box { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

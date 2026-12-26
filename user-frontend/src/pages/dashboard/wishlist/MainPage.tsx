@@ -2,9 +2,10 @@ import CourseCard from "@/ui/course-card/CourseCard";
 import { Link } from "react-router";
 import UseWishlist from "./hook/useWishlist";
 import "./wishlist.css";
+import { CardSkeleton } from "@/ui/skeleton/Skeleton";
 
 export default function MainPage() {
-    const { courseListData, handleDeleteWishlist, walletPrice, isRefer } = UseWishlist()
+    const { courseListData, handleDeleteWishlist, walletPrice, isRefer, loading } = UseWishlist()
     // a wishlisted course may have been deleted by admin: skip those entries
     const items = (courseListData || []).filter(item => item?.courseId?._id);
 
@@ -14,11 +15,11 @@ export default function MainPage() {
                 <div className="course-list-head">
                     <div>
                         <div className="course-list-title">Your Wishlist</div>
-                        <div className="course-list-subtitle">{items.length} saved course{items.length === 1 ? "" : "s"}</div>
+                        <div className="course-list-subtitle">{loading ? "\u00a0" : `${items.length} saved course${items.length === 1 ? "" : "s"}`}</div>
                     </div>
                 </div>
                 <div className="course-list-box">
-                    {items.length > 0 ? items.map((courseItem, i) => (
+                    {loading ? <CardSkeleton count={2} /> : items.length > 0 ? items.map((courseItem, i) => (
                         <CourseCard
                             key={courseItem?.courseId?._id || i}
                             course={courseItem.courseId}

@@ -55,20 +55,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Profile nudge */}
-        {profileLoaded && percent < 100 && (
-          <Link to="/profile?complete=1" className="home-nudge">
-            <div className="home-nudge-ring" style={{ ["--p" as string]: `${percent}` }}>
-              <span>{percent}%</span>
-            </div>
-            <div className="home-nudge-text">
-              <div className="home-nudge-title">Complete your profile</div>
-              <div className="home-nudge-sub">Add your class, board & subjects to get the right courses.</div>
-            </div>
-            <span className="home-nudge-arrow">›</span>
-          </Link>
-        )}
-
         {/* Quick links */}
         <nav className="home-quick" aria-label="Quick links">
           {QUICK_LINKS.map((q) => (
@@ -81,6 +67,21 @@ export default function HomePage() {
         </nav>
 
         <CourseList />
+
+        {/* Profile nudge */}
+        {profileLoaded && percent < 100 && (
+          <Link to="/profile?complete=1" className="home-nudge home-nudge-bottom page-fade">
+            <div className="home-nudge-ring" style={{ ["--p" as string]: `${percent}` }}>
+              <span>{percent}%</span>
+            </div>
+            <div className="home-nudge-text">
+              <div className="home-nudge-title">Complete your profile</div>
+              <div className="home-nudge-sub">Add your class, board & subjects to get the right courses.</div>
+            </div>
+            <span className="home-nudge-arrow">›</span>
+          </Link>
+        )}
+
       </div>
     </HomeThemeProvider>
   );

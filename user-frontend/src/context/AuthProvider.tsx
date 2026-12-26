@@ -1,3 +1,4 @@
+import Cookies from "js-cookie";
 import { checkAuthUser, handleGetUserAccountMode } from "@/services/user-auth.service";
 import { useEffect, useState } from "react";
 import { AuthContext } from "./AuthContext";
@@ -15,13 +16,16 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
     async function verify() {
         try {
+            // fire both requests together: saves one full round-trip on every page load
+            const modePromise = Cookies.get("buuid") ? handleGetUserAccountMode() : null;
+            modePromise?.catch(() => {});
             const resp = await checkAuthUser();
             console.log("[Auth] verify-token response:", resp.data?.status);
             if (resp.data?.status === "yes") {
                 // Token is valid — user IS authenticated
                 setAuthenticated(true);
                 try {
-                    const data = await handleGetUserAccountMode();
+                    const data = await (modePromise ?? handleGetUserAccountMode());
                     console.log("[Auth] accountMode:", data?.data?.data?.AccountMode);
                     setAccountConfig(data?.data?.data?.AccountType, data?.data?.data?.AccountMode, data?.data?.data?.userId, data?.data?.data?.buyStatus)
                     setAccMode(data?.data?.data?.AccountMode);

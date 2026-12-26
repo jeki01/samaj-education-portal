@@ -14,15 +14,18 @@ export default function UseCompetition() {
     const [currentSelectedTest, setCurrentSelectedTest] = useState<null | currentSelectedTestI>(null);
     const [searchParams] = useSearchParams();
     const [walletBalance, setWalletBalance] = useState(0);
+    const [loading, setLoading] = useState(true);
 
     async function handleScheduleListData() {
         try {
             const data = await scheduleTestExam();
-            setScheduleListData(data?.data)
+            setScheduleListData(data?.data || [])
         } catch (error) {
             const err = error as ErrResp;
             toast.error(err?.response?.data?.message || "something went wrong!");
             checkAuthUserHelper(err);
+        } finally {
+            setLoading(false);
         }
     }
 
@@ -101,7 +104,8 @@ export default function UseCompetition() {
         handleEnrollNow,
         handleSetCurrTestDetails,
         currentSelectedTest,
-        walletBalance
+        walletBalance,
+        loading
     }
 }
 

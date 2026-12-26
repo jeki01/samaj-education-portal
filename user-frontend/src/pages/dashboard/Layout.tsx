@@ -1,4 +1,4 @@
-import { Outlet } from "react-router";
+import { Outlet, useLocation } from "react-router";
 import SideBar from "./sidebar/SideBar";
 import "./layout.css";
 import { useState } from "react";
@@ -24,6 +24,7 @@ export default function Layout() {
 
 
 function MobileHeader({ setToggleMenu, toggleMenu }: MobileHeaderProps) {
+    const { pathname } = useLocation();
     return <>
         <div className={`lg:w-[calc(100%-240px)] w-full layout-content-area ${toggleMenu ? "open" : "close"} flex flex-col justify-between`}>
             <div>
@@ -35,7 +36,7 @@ function MobileHeader({ setToggleMenu, toggleMenu }: MobileHeaderProps) {
                     </div>
                     <img src="/brand-logo-wide.png" alt="Panchal Pragati" className="mobile-logo" />
                 </div>
-                <Outlet />
+                <div key={pathname} className="page-fade"><Outlet /></div>
             </div>
             <BottomBar />
         </div>

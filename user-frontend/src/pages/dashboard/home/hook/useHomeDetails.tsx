@@ -9,18 +9,21 @@ export default function UseHomeDetails() {
     const [courseListData, setCourseListData] = useState<CourseListData[]>([]);
     const [walletPrice, setWalletPrice] = useState(0);
     const [isRefer, setIsRefer] = useState(false);
+    const [loading, setLoading] = useState(true);
     const { setHandleGetCourseList } = useContext(HomeThemeContext);
 
     async function getCourseList(category?: string, subcategory?: string) {
         try {
             const resp = await handleCourseList(category, subcategory);
-            setCourseListData(resp?.data?.data);
+            setCourseListData(resp?.data?.data || []);
             setWalletPrice(resp?.data?.earning);
             setIsRefer(resp?.data?.payment);
         } catch (error) {
             const err = error as ErrResp;
             toast.error(err?.response?.data?.message);
             checkAuthUserHelper(err);
+        } finally {
+            setLoading(false);
         }
     }
 
@@ -39,7 +42,8 @@ export default function UseHomeDetails() {
         courseListData,
         getCourseList,
         walletPrice,
-        isRefer
+        isRefer,
+        loading
     }
 }
 

@@ -4,11 +4,12 @@ import { Select, SelectItem } from "@heroui/react";
 import MultiSelectTickIcon from "@/svg/MultiSelectTickIcon";
 import { Link } from "react-router";
 import { useState } from "react";
+import { CardSkeleton } from "@/ui/skeleton/Skeleton";
 import CourseCard from "@/pages/dashboard/my-learning-course/components/course-card/CourseCard";
 import UsePurchasedCourse from "../../hook/usePurchasedCourse";
 export default function PurchasedCourses() {
     const { ExamListData, handleSelectionChange, handleSubCategory, SubCategoryList, selectedKeys: selectedCategory, dataFilter, handleSubCategoryChange, selectedSubCatKeys, handleFilterChange, selectedFilterKeys, handleByDateRangeChange, handleByStatusChange, selectedByStatusKeys, selectedByDateRangeKeys } = UseSelectExam();
-    const { purchasedCourseList, handleGetPurchased } = UsePurchasedCourse();
+    const { purchasedCourseList, handleGetPurchased, loading } = UsePurchasedCourse();
     const [showFilters, setShowFilters] = useState(false);
     const activeFilters = [selectedByStatusKeys, selectedFilterKeys, selectedByDateRangeKeys, selectedCategory, selectedSubCatKeys]
         .filter(k => k && String(k) !== "all").length;
@@ -19,7 +20,7 @@ export default function PurchasedCourses() {
                 <div className="ml-head">
                     <div>
                         <div className="course-list-title">My Learning</div>
-                        <div className="course-list-subtitle">{purchasedCourseList.length} course{purchasedCourseList.length === 1 ? "" : "s"}</div>
+                        <div className="course-list-subtitle">{loading ? "\u00a0" : `${purchasedCourseList.length} course${purchasedCourseList.length === 1 ? "" : "s"}`}</div>
                     </div>
                     <button type="button" className={`ml-filter-toggle ${showFilters ? "on" : ""}`} onClick={() => setShowFilters(v => !v)} aria-expanded={showFilters}>
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M4 6h16M7 12h10M10 18h4" /></svg>
@@ -197,7 +198,8 @@ export default function PurchasedCourses() {
                 <div className="my-learn-list-box">
                     {/* remove later */}
                     {/* <Link to={"/my-learning/123"}>Dummy Link</Link> */}
-                    {purchasedCourseList.length === 0 && (
+                    {loading && <CardSkeleton count={4} />}
+                    {!loading && purchasedCourseList.length === 0 && (
                         <div className="ml-empty">
                             <div className="ml-empty-icon">📚</div>
                             <div className="ml-empty-title">No courses found</div>

@@ -1,9 +1,10 @@
 import UseCompetition from "../hook/useCompetition";
 import CompletedList from "./CompletedList";
 import ScheduleList from "./ScheduleList";
+import { RowSkeleton } from "@/ui/skeleton/Skeleton";
 
 export default function CompetitionContent() {
-    const { currentTab, setCurrentTab, scheduleListData, handleSetCurrTestDetails, currentSelectedTest, handleEnrollNow, walletBalance } = UseCompetition();
+    const { currentTab, setCurrentTab, scheduleListData, handleSetCurrTestDetails, currentSelectedTest, handleEnrollNow, walletBalance, loading } = UseCompetition();
     const scheduledCount = scheduleListData.filter(i => !i.completed).length;
     const completedCount = scheduleListData.filter(i => i.completed).length;
 
@@ -20,14 +21,16 @@ export default function CompetitionContent() {
 
             <div className="cp-tabs" role="tablist">
                 <button role="tab" aria-selected={currentTab === "scheduled"} className={`cp-tab ${currentTab === "scheduled" ? "cp-tab-on" : ""}`} onClick={() => setCurrentTab("scheduled")}>
-                    Scheduled <span className="cp-tab-count">{scheduledCount}</span>
+                    Scheduled {!loading && <span className="cp-tab-count">{scheduledCount}</span>}
                 </button>
                 <button role="tab" aria-selected={currentTab === "completed"} className={`cp-tab ${currentTab === "completed" ? "cp-tab-on" : ""}`} onClick={() => setCurrentTab("completed")}>
-                    Completed <span className="cp-tab-count">{completedCount}</span>
+                    Completed {!loading && <span className="cp-tab-count">{completedCount}</span>}
                 </button>
             </div>
 
-            {
+            {loading ? (
+                <div className="cp-grid"><RowSkeleton count={3} /></div>
+            ) :
                 currentTab === "scheduled" ? (
                     <ScheduleList
                         scheduleListData={scheduleListData}

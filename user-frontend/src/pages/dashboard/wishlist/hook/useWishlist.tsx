@@ -10,19 +10,22 @@ export default function UseWishlist() {
     const [courseListData, setCourseListData] = useState<{ courseId: CourseListData }[]>([]);
     const [walletPrice, setWalletPrice] = useState(0);
     const [isRefer, setIsRefer] = useState(false);
+    const [loading, setLoading] = useState(true);
     const { setHandleGetCourseList } = useContext(WishlistThemeContext);
 
 
     async function handleGetWishlist() {
         try {
             const resp = await getAllWishlist();
-            setCourseListData(resp?.data?.data?.courses);
+            setCourseListData(resp?.data?.data?.courses || []);
             setWalletPrice(resp?.data?.earning);
             setIsRefer(resp?.data?.payment)
         } catch (error) {
             const err = error as ErrResp;
             toast.error(err?.response?.data?.message);
             checkAuthUserHelper(err);
+        } finally {
+            setLoading(false);
         }
     }
 
@@ -53,6 +56,7 @@ export default function UseWishlist() {
         courseListData,
         handleDeleteWishlist,
         walletPrice,
-        isRefer
+        isRefer,
+        loading
     }
 }
