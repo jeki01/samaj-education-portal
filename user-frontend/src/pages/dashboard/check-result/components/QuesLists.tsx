@@ -14,7 +14,7 @@ const QuesLists = forwardRef<(HTMLDivElement | null)[], QuesListsProp>(({ data }
         <div className="check-result__question-list">
             <div className="question-list__header">
                 <Link to={"/home"}>
-                    <img src="/brand-logo.svg" alt="logo" />
+                    <img src="/brand-logo-wide.png" alt="logo" />
                 </Link>
             </div>
 

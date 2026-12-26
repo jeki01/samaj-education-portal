@@ -25,7 +25,7 @@ export default function CertificateLayout({ name, date, course }: Props) {
 
             <div className="w-full max-w-[700px] flex flex-col items-center justify-evenly gap-6 text-center">
 
-                <img src="/brand-logo.svg" alt="logo" className="w-[146px]" />
+                <img src="/brand-logo-wide.png" alt="logo" className="w-[146px]" />
 
                 <div className="font-medium text-4xl tracking-wide">
                     CERTIFICATE OF COMPLETION

@@ -1,35 +1,34 @@
 import CountdownIcon from "@/svg/CountdownIcon";
 import Countdown from "./Countdown";
+import type { LearningNamesI } from "../hook/useQATest";
 
-export default function LearningTestHeader({ countdownTime, setTimeTakenByUser, setTestTimeLeftInSec }: LearningTestHeaderProp) {
-    console.log("countdownTime", countdownTime);
-
+export default function LearningTestHeader({ countdownTime, setTimeTakenByUser, setTestTimeLeftInSec, learningName }: LearningTestHeaderProp) {
     return (
-        <>
-
-            <div className="flex justify-between items-center h-[64px] test-learning-header">
-                <img src="/brand-logo.svg" alt="logo" className="h-[45px]" />
+        <header className="tp-header">
+            <div className="tp-header-inner">
+                <img src="/brand-logo-wide.png" alt="Panchal Pragati" className="tp-logo" />
+                <div className="tp-header-title">
+                    <div className="tp-header-course">{learningName?.courseName}</div>
+                    <div className="tp-header-topic">{learningName?.topicName}</div>
+                </div>
                 {
                     !isNaN(countdownTime) &&
-                    <div className="flex items-center gap-x-4 time-remain-wrapper">
-                        <div className="text-[20px] text-[#202020] font-medium text-nowrap">Time Remaining:</div>
-                        <div className="border border-[#9533FB] bg-[#F7F1FF66] rounded-[12px] flex items-center gap-x-2 py-[8px] px-[20px] h-[46px] min-w-[140px] countdown-wrapperr">
-                            <CountdownIcon />
-                            <div className="text-[#9533FB] text-[16px] md:text-[20px] font-medium">
-                                {countdownTime &&
-                                    <Countdown
-                                        initialSeconds={countdownTime}
-                                        setTimeTakenByUser={setTimeTakenByUser}
-                                        setTestTimeLeftInSec={setTestTimeLeftInSec}
-                                    />
-                                }
-                                {/* 16:35 */}
-                            </div>
-                        </div>
+                    <div className="tp-timer" aria-label="Time remaining">
+                        <CountdownIcon />
+                        <span className="tp-timer-label">Time left</span>
+                        <span className="tp-timer-val">
+                            {countdownTime &&
+                                <Countdown
+                                    initialSeconds={countdownTime}
+                                    setTimeTakenByUser={setTimeTakenByUser}
+                                    setTestTimeLeftInSec={setTestTimeLeftInSec}
+                                />
+                            }
+                        </span>
                     </div>
                 }
             </div>
-        </>
+        </header>
     )
 }
 
@@ -37,4 +36,5 @@ interface LearningTestHeaderProp {
     countdownTime: number,
     setTimeTakenByUser: React.Dispatch<React.SetStateAction<number>>,
     setTestTimeLeftInSec: React.Dispatch<React.SetStateAction<number | null>>,
+    learningName?: LearningNamesI,
 }
