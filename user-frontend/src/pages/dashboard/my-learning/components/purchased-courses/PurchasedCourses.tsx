@@ -3,26 +3,39 @@ import "./purchased-courses.css";
 import { Select, SelectItem } from "@heroui/react";
 import MultiSelectTickIcon from "@/svg/MultiSelectTickIcon";
 import { Link } from "react-router";
+import { useState } from "react";
 import CourseCard from "@/pages/dashboard/my-learning-course/components/course-card/CourseCard";
 import UsePurchasedCourse from "../../hook/usePurchasedCourse";
 export default function PurchasedCourses() {
     const { ExamListData, handleSelectionChange, handleSubCategory, SubCategoryList, selectedKeys: selectedCategory, dataFilter, handleSubCategoryChange, selectedSubCatKeys, handleFilterChange, selectedFilterKeys, handleByDateRangeChange, handleByStatusChange, selectedByStatusKeys, selectedByDateRangeKeys } = UseSelectExam();
     const { purchasedCourseList, handleGetPurchased } = UsePurchasedCourse();
+    const [showFilters, setShowFilters] = useState(false);
+    const activeFilters = [selectedByStatusKeys, selectedFilterKeys, selectedByDateRangeKeys, selectedCategory, selectedSubCatKeys]
+        .filter(k => k && String(k) !== "all").length;
     return (
         <>
             <div className="course-list-base">
                 {/* head */}
-                <div className="course-list-head my-learning">
-                    <div className="course-list-title">My Learning</div>
-                    <div className="course-list-filter-base flex items-center gap-x-4">
+                <div className="ml-head">
+                    <div>
+                        <div className="course-list-title">My Learning</div>
+                        <div className="course-list-subtitle">{purchasedCourseList.length} course{purchasedCourseList.length === 1 ? "" : "s"}</div>
+                    </div>
+                    <button type="button" className={`ml-filter-toggle ${showFilters ? "on" : ""}`} onClick={() => setShowFilters(v => !v)} aria-expanded={showFilters}>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M4 6h16M7 12h10M10 18h4" /></svg>
+                        Filters{activeFilters > 0 && <span className="ml-filter-badge">{activeFilters}</span>}
+                    </button>
+                </div>
+                <div className={`ml-filters ${showFilters ? "open" : ""}`}>
+                    <div className="ml-filters-grid">
                         <Select
-                            label="Sort By Status"
+                            label="Status"
                             aria-label="select-exam"
                             placeholder="Select"
                             selectionMode="single"
                             classNames={{
-                                trigger: "bg-white filter-select-trigger !outline-none border border-[#E7EAE9]",
-                                base: "filter-select-base !outline-none",
+                                trigger: "bg-white ml-select-trigger !outline-none border border-[#E7EAE9]",
+                                base: "ml-select !outline-none",
                                 listbox: "select-listbox",
                                 listboxWrapper: "my-learning-select-listbox-wrapper",
                             }}
@@ -48,13 +61,13 @@ export default function PurchasedCourses() {
                             ))}
                         </Select>
                         <Select
-                            label="Sort By Date Range"
+                            label="Date"
                             aria-label="select-exam"
                             placeholder="Select"
                             selectionMode="single"
                             classNames={{
-                                trigger: "bg-white filter-select-trigger !outline-none border border-[#E7EAE9]",
-                                base: "filter-select-base !outline-none",
+                                trigger: "bg-white ml-select-trigger !outline-none border border-[#E7EAE9]",
+                                base: "ml-select !outline-none",
                                 listbox: "select-listbox",
                                 listboxWrapper: "my-learning-select-listbox-wrapper",
                             }}
@@ -80,13 +93,13 @@ export default function PurchasedCourses() {
                             ))}
                         </Select>
                         <Select
-                            label="Sort By Progress"
+                            label="Progress"
                             aria-label="select-exam"
                             placeholder="Select"
                             selectionMode="single"
                             classNames={{
-                                trigger: "bg-white filter-select-trigger !outline-none border border-[#E7EAE9]",
-                                base: "filter-select-base !outline-none",
+                                trigger: "bg-white ml-select-trigger !outline-none border border-[#E7EAE9]",
+                                base: "ml-select !outline-none",
                                 listbox: "select-listbox",
                                 listboxWrapper: "my-learning-select-listbox-wrapper",
                             }}
@@ -112,13 +125,13 @@ export default function PurchasedCourses() {
                             ))}
                         </Select>
                         <Select
-                            label="Sort By Category"
+                            label="Category"
                             aria-label="select-exam"
                             placeholder="Select"
                             selectionMode="single"
                             classNames={{
-                                trigger: "bg-white filter-select-trigger !outline-none border border-[#E7EAE9]",
-                                base: "filter-select-base !outline-none",
+                                trigger: "bg-white ml-select-trigger !outline-none border border-[#E7EAE9]",
+                                base: "ml-select !outline-none",
                                 listbox: "select-listbox",
                             }}
                             // isOpen={true}
@@ -148,13 +161,13 @@ export default function PurchasedCourses() {
                             ))}
                         </Select>
                         <Select
-                            label="Sort By SubCategory"
+                            label="Sub-category"
                             aria-label="select-exam-sub-category"
                             placeholder="Select"
                             selectionMode="single"
                             classNames={{
-                                trigger: "bg-white filter-select-trigger !outline-none border border-[#E7EAE9]",
-                                base: "filter-select-base !outline-none",
+                                trigger: "bg-white ml-select-trigger !outline-none border border-[#E7EAE9]",
+                                base: "ml-select !outline-none",
                                 listbox: "select-listbox",
                             }}
                             // isOpen={true}
@@ -184,6 +197,14 @@ export default function PurchasedCourses() {
                 <div className="my-learn-list-box">
                     {/* remove later */}
                     {/* <Link to={"/my-learning/123"}>Dummy Link</Link> */}
+                    {purchasedCourseList.length === 0 && (
+                        <div className="ml-empty">
+                            <div className="ml-empty-icon">📚</div>
+                            <div className="ml-empty-title">No courses found</div>
+                            <div className="ml-empty-sub">Try changing the filters, or enroll in a course from Home.</div>
+                            <Link to="/home" className="ml-empty-btn">Browse courses</Link>
+                        </div>
+                    )}
                     {
                         purchasedCourseList.length > 0 && purchasedCourseList.map((course, i) => {
                             return <Link to={`/my-learning/${course?._id}`} key={i} className="learning-course-card-base">
