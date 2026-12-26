@@ -12,3 +12,22 @@ export interface ChangePassData {
     "password": string,
     "confirmPassword": string
 }
+
+export const handleUpdateStudentDetails = (data: StudentDetailsData) => {
+    return axiosInstance.put("/v1/updateStudentDetails", data)
+}
+
+export interface StudentDetailsData {
+    gender?: string,
+    dateOfBirth?: string,
+    fatherName?: string,
+    whatsappNo?: string,
+    village?: string,
+    currentClass?: string,
+    board?: string,
+    medium?: string,
+    stream?: string,
+    schoolName?: string,
+    subjects?: string[],
+    careerGoal?: string,
+}

@@ -120,3 +120,19 @@
         margin: 0%;
     }
 }
+
+.txn-row {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+    background: #faf7ff;
+    border: 1px solid #f1eaff;
+    border-radius: 12px;
+    padding: .75rem 1rem;
+
+    @media screen and (max-width:768px) {
+        grid-template-columns: 1fr;
+        gap: .5rem;
+    }
+}

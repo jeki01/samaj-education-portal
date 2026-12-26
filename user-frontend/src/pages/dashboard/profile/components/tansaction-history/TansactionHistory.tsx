@@ -8,24 +8,37 @@ export default function TansactionHistory({ tnxList }: TransactionHistory) {
         <>
             <div className="txn-history-base">
                 <div className="txn-history-title">Transaction History</div>
-                <div className="txn-history-list-container">
+                <div className="mt-3 flex flex-col gap-3">
+                    {
+                        tnxList.length === 0 && (
+                            <div className="rounded-xl border border-dashed border-purple-200 bg-purple-50/50 p-6 text-center text-sm text-gray-500">
+                                Abhi koi transaction nahi hai
+                            </div>
+                        )
+                    }
                     {
                         tnxList.length > 0 && tnxList.map((item, i) => {
-                            return <div className="txn-history-list-item" key={i}>
-                                <div className="txn-history-details">
-                                    <img src="/dummy-tnx.png" alt="txn-img" />
-                                    <div className="txn-contents">
-                                        <div className="txn-title truncate" title={item?.courseId?.courseName || "-"}>{item?.courseId?.courseName || "-"}</div>
-                                        <div className="txn-validity"><CalenderGreyIcon /> Validity {item?.courseId?.courseValidity || "-"} days</div>
+                            const status = item?.status;
+                            const statusCls = status === "COMPLETED" ? "bg-green-50 text-green-700 border-green-200"
+                                : status === "FAILED" ? "bg-red-50 text-red-700 border-red-200"
+                                    : "bg-yellow-50 text-yellow-700 border-yellow-200";
+                            return <div className="txn-row" key={i}>
+                                <div className="flex min-w-0 items-center gap-3">
+                                    <img src="/dummy-tnx.png" alt="" className="h-12 w-16 shrink-0 rounded-lg object-cover" />
+                                    <div className="min-w-0">
+                                        <div className="truncate text-sm font-semibold text-gray-800" title={item?.courseId?.courseName || "-"}>{item?.courseId?.courseName || "-"}</div>
+                                        <div className="mt-0.5 flex items-center gap-1 text-xs text-gray-500"><CalenderGreyIcon /> Validity {item?.courseId?.courseValidity || "-"} days</div>
                                     </div>
                                 </div>
-                                <div className="txn-contents">
-                                    <div className="txn-title truncate">OrderID</div>
-                                    <div className="txn-validity">{item?.orderId || "-"}</div>
+                                <div className="min-w-0">
+                                    <div className="text-[11px] font-semibold uppercase tracking-wide text-purple-500">Order ID</div>
+                                    <div className="truncate text-xs text-gray-600" title={item?.orderId || "-"}>{item?.orderId || "-"}</div>
                                 </div>
-                                <div className={`text-[14px] ${item?.status === "COMPLETED" ? "text-green-600" : item?.status === "FAILED" ? "text-red-600" : "text-yellow-600"}`}>{item?.status}</div>
-                                <div className="txn-history-date">{item?.createdAt && formatDDMMYYYY(item?.createdAt)}</div>
-                                <div className="txn-history-price">₹{item?.courseId?.coursePrice || 0}</div>
+                                <div className="flex items-center justify-between gap-3 sm:justify-end">
+                                    <span className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${statusCls}`}>{status}</span>
+                                    <span className="text-xs text-gray-500">{item?.createdAt && formatDDMMYYYY(item?.createdAt)}</span>
+                                    <span className="text-base font-bold text-purple-700">{item?.courseId?.coursePrice ? `₹${item.courseId.coursePrice}` : "Free"}</span>
+                                </div>
                             </div>
                         })
                     }

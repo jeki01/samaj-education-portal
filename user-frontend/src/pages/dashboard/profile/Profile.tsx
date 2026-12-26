@@ -10,32 +10,68 @@ import UseProfileDetails from "./hooks/useProfileDetails";
 import "./profile.css";
 import SkillTransactionTable from "./SkillTransactionTable";
 import { FEATURES } from "@/config/features";
+import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router";
+import ProfileHeader from "./components/profile-header/ProfileHeader";
+import StudentDetails from "./components/student-details/StudentDetails";
 
 export default function Profile() {
   const { ProfileDetailsData, getProfileDetails } = UseProfileDetails();
   const { tnxList } = UseTransactionHistory();
   const { accountMode } = useAccount();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [editStudent, setEditStudent] = useState(false);
+  const studentRef = useRef<HTMLDivElement>(null);
+
+  function openStudentDetails() {
+    setEditStudent(true);
+    setTimeout(() => studentRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+  }
+
+  // Coming from the "complete your profile" popup: open the details form straight away.
+  useEffect(() => {
+    if (searchParams.get("complete") === "1") {
+      openStudentDetails();
+      searchParams.delete("complete");
+      setSearchParams(searchParams, { replace: true });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
     <>
       <div className="profile-page">
         <PageTitle text="Profile" Icon={<UserProfileFillIcon />} />
-        <PersonalDetails
-          ProfileDetailsData={ProfileDetailsData}
+        <ProfileHeader profile={ProfileDetailsData} onCompleteClick={openStudentDetails} />
+        <div className="profile-card">
+          <PersonalDetails
+            ProfileDetailsData={ProfileDetailsData}
+            getProfileDetails={getProfileDetails}
+          />
+        </div>
+        <StudentDetails
+          ref={studentRef}
+          profile={ProfileDetailsData}
           getProfileDetails={getProfileDetails}
+          startInEdit={editStudent}
         />
-        <PlatformDetails
-          ProfileDetailsData={ProfileDetailsData}
-        />
+        <div className="profile-card">
+          <PlatformDetails
+            ProfileDetailsData={ProfileDetailsData}
+          />
+        </div>
         {
           accountMode === "exam" && FEATURES.referEarn &&
           <ReferEarn />
         }
-        {
-          accountMode === "exam" ?
-            <TansactionHistory tnxList={tnxList} />
-            :
-            <SkillTransactionTable />
-        }
+        <div className="profile-card">
+          {
+            accountMode === "exam" ?
+              <TansactionHistory tnxList={tnxList} />
+              :
+              <SkillTransactionTable />
+          }
+        </div>
       </div>
     </>
   )

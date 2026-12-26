@@ -9,6 +9,7 @@ import SearchPrimaryIcon from "@/svg/SearchPrimaryIcon";
 import NotificationPrimaryIcon from "@/svg/NotificationPrimaryIcon";
 import AskAnythingModal from "@/ui/ask-anything/AskAnythingModal";
 import { useDisclosure } from "@heroui/react";
+import ProfileCompletionModal from "@/ui/profile-completion/ProfileCompletionModal";
 
 export default function Layout() {
     const [toggleMenu, setToggleMenu] = useState(false);
@@ -20,6 +21,7 @@ export default function Layout() {
                 <MobileHeader toggleMenu={toggleMenu} setToggleMenu={setToggleMenu} />
             </div>
             <ToastContainer />
+            <ProfileCompletionModal />
         </>
     )
 }
