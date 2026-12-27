@@ -1,3 +1,4 @@
+import ErrorBoundary from "@/ui/admin/ErrorBoundary";
 import { ADMIN_NAV, titleFor } from "@/constants/admin-nav";
 import Icon from "@/ui/admin/Icon";
 import Cookies from "js-cookie";
@@ -56,7 +57,7 @@ export default function Layout() {
                     </div>
                 </header>
                 <main className="ad-content">
-                    <div key={pathname} className="ad-fade"><Outlet /></div>
+                    <div key={pathname} className="ad-fade"><ErrorBoundary><Outlet /></ErrorBoundary></div>
                 </main>
             </div>
             <ToastContainer position="top-right" autoClose={2500} />

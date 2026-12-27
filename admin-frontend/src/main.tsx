@@ -6,7 +6,15 @@ import AllRoutes from "./routes/index";
 import { BrowserRouter } from "react-router";
 import { HeroUIProvider } from "@heroui/react";
 import { AuthProvider } from './context/AuthProvider';
+import ErrorBoundary from './ui/admin/ErrorBoundary';
+
+// a build file that no longer exists (old tab after a deploy): reload once
+window.addEventListener('vite:preloadError', () => {
+  if (!sessionStorage.getItem('ad-chunk-reload')) { sessionStorage.setItem('ad-chunk-reload', '1'); window.location.reload(); }
+});
+
 createRoot(document.getElementById('root')!).render(
+  <ErrorBoundary>
   <AuthProvider>
     <HeroUIProvider>
       <BrowserRouter>
@@ -14,5 +22,6 @@ createRoot(document.getElementById('root')!).render(
       </BrowserRouter>
     </HeroUIProvider>
   </AuthProvider>
+  </ErrorBoundary>
   ,
 )

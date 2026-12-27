@@ -150,7 +150,8 @@ body { background: var(--ad-bg); color: var(--ad-text); }
 .ad-empty-sub { font-size: 13px; margin-top: 4px; }
 .ad-skel { border-radius: 10px; background: linear-gradient(90deg, #f1eef8 25%, #faf8ff 50%, #f1eef8 75%); background-size: 200% 100%; animation: ad-shimmer 1.2s infinite linear; }
 @keyframes ad-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
-.ad-fade { animation: ad-fade .25s ease both; }
+.ad-fade { animation: ad-fade .25s ease; }
+@media (prefers-reduced-motion: reduce) { .ad-fade { animation: none; } }
 @keyframes ad-fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
 /* ── pagination ────────────────────────────────── */
