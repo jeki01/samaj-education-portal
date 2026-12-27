@@ -8,13 +8,13 @@ export default function CourseCard({ name, subjectType, coursePercentage, course
                 <img src={courseImage ? courseImage : "/course-img-dummy.png"} alt="course-img" className="learning-course-card-img" />
                 <div className="learning-course-card-box">
                     <div className="learning-course-card-title line-clamp-2" title={name}>{name}</div>
-                    <div className="flex items-center gap-x-2 justify-between w-full min-h-[25px]">
-                        <div className="learning-course-card-content">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 w-full min-w-0 min-h-[25px]">
+                        <div className="learning-course-card-content shrink-0">
                             <div className="txn-validity"><CalenderGreyIcon /> Validity Lifetime</div>
                         </div>
                         {
                             subjectType &&
-                            <span className="course-type line-clamp-1" title={subjectType}>{subjectType}</span>
+                            <span className="course-type block max-w-full truncate" title={subjectType}>{subjectType}</span>
                         }
                     </div>
                 </div>

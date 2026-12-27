@@ -1,3 +1,4 @@
+import "@/pages/dashboard/my-learning/components/purchased-courses/purchased-courses.css";
 import useSkillMyLearning from "@/hooks/useSkillMyLearning";
 import { CardSkeleton } from "@/ui/skeleton/Skeleton";
 import { Link } from "react-router";
