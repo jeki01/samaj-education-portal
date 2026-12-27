@@ -10,7 +10,7 @@ import ErrorBoundary from './ui/admin/ErrorBoundary';
 
 // a build file that no longer exists (old tab after a deploy): reload once
 window.addEventListener('vite:preloadError', () => {
-  if (!sessionStorage.getItem('ad-chunk-reload')) { sessionStorage.setItem('ad-chunk-reload', '1'); window.location.reload(); }
+  if (!sessionStorage.getItem('ppa-chunk-reload')) { sessionStorage.setItem('ppa-chunk-reload', '1'); window.location.reload(); }
 });
 
 createRoot(document.getElementById('root')!).render(

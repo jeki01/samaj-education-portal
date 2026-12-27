@@ -68,7 +68,7 @@ export default function DashboardHome() {
             <PageHeader
                 title="Dashboard"
                 sub="A quick look at students, content and activity on Panchal Pragati."
-                actions={<button type="button" className="ad-btn ad-btn-outline" onClick={load}><Icon name="refresh" size={15} />Refresh</button>}
+                actions={<button type="button" className="ppa-btn ppa-btn-outline" onClick={load}><Icon name="refresh" size={15} />Refresh</button>}
             />
 
             {error && (
@@ -77,20 +77,20 @@ export default function DashboardHome() {
 
             <div className="dh-kpis">
                 {kpis.map(k => (
-                    <Link key={k.label} to={k.to} className={`ad-card dh-kpi tone-${k.tone}`}>
+                    <Link key={k.label} to={k.to} className={`ppa-card dh-kpi tone-${k.tone}`}>
                         <span className="dh-kpi-icon"><Icon name={k.icon} size={20} /></span>
                         <div className="dh-kpi-label">{k.label}</div>
-                        {stats ? <div className="dh-kpi-value">{fmt(k.value)}</div> : <div className="ad-skel" style={{ height: 30, width: 80, margin: "4px 0" }} />}
+                        {stats ? <div className="dh-kpi-value">{fmt(k.value)}</div> : <div className="ppa-skel" style={{ height: 30, width: 80, margin: "4px 0" }} />}
                         <div className="dh-kpi-sub">{stats ? k.sub : "\u00a0"}</div>
                     </Link>
                 ))}
             </div>
 
             <div className="dh-grid">
-                <section className="ad-card">
-                    <div className="ad-card-head">
+                <section className="ppa-card">
+                    <div className="ppa-card-head">
                         <div>
-                            <div className="ad-card-title">New sign-ups</div>
+                            <div className="ppa-card-title">New sign-ups</div>
                             <div className="dh-muted">Last 14 days · {fmt(signups14)} total</div>
                         </div>
                         <div className="dh-split">
@@ -98,7 +98,7 @@ export default function DashboardHome() {
                             <span><i className="dot-teal" />Skills {fmt(stats?.users.skills)}</span>
                         </div>
                     </div>
-                    <div className="ad-card-body">
+                    <div className="ppa-card-body">
                         {stats ? (
                             <div className="dh-bars" role="img" aria-label="Sign-ups per day for the last 14 days">
                                 {stats.signups.map(d => {
@@ -112,12 +112,12 @@ export default function DashboardHome() {
                                     );
                                 })}
                             </div>
-                        ) : <div className="ad-skel" style={{ height: 180 }} />}
+                        ) : <div className="ppa-skel" style={{ height: 180 }} />}
                     </div>
                 </section>
 
-                <section className="ad-card">
-                    <div className="ad-card-head"><div className="ad-card-title">Activity</div><div className="dh-muted">All time</div></div>
+                <section className="ppa-card">
+                    <div className="ppa-card-head"><div className="ppa-card-title">Activity</div><div className="dh-muted">All time</div></div>
                     <ul className="dh-activity">
                         {activity.map(a => (
                             <li key={a.label}><span>{a.label}</span><b>{stats ? fmt(a.value) : "–"}</b></li>
@@ -128,13 +128,13 @@ export default function DashboardHome() {
             </div>
 
             <div className="dh-grid">
-                <section className="ad-card">
-                    <div className="ad-card-head">
-                        <div className="ad-card-title">Recent sign-ups</div>
+                <section className="ppa-card">
+                    <div className="ppa-card-head">
+                        <div className="ppa-card-title">Recent sign-ups</div>
                         <Link to="/users" className="dh-link">All users →</Link>
                     </div>
-                    {!stats ? <div className="p-4 flex flex-col gap-3">{[0, 1, 2].map(i => <div key={i} className="ad-skel" style={{ height: 44 }} />)}</div> : stats.recentUsers.length === 0 ? (
-                        <div className="ad-empty"><div className="ad-empty-title">No users yet</div></div>
+                    {!stats ? <div className="p-4 flex flex-col gap-3">{[0, 1, 2].map(i => <div key={i} className="ppa-skel" style={{ height: 44 }} />)}</div> : stats.recentUsers.length === 0 ? (
+                        <div className="ppa-empty"><div className="ppa-empty-title">No users yet</div></div>
                     ) : (
                         <ul className="dh-users">
                             {stats.recentUsers.map(u => {
@@ -147,7 +147,7 @@ export default function DashboardHome() {
                                             <div className="dh-muted">{[u.mobileNo || u.email, u.currentClass, u.city].filter(Boolean).join(" · ") || "—"}</div>
                                         </div>
                                         <div className="dh-user-side">
-                                            <span className={`ad-badge ad-badge-plain ${u.examType === "skills" ? "ad-badge-green" : "ad-badge-violet"}`}>{u.examType === "skills" ? "Skills" : "Exam"}</span>
+                                            <span className={`ppa-badge ppa-badge-plain ${u.examType === "skills" ? "ppa-badge-green" : "ppa-badge-violet"}`}>{u.examType === "skills" ? "Skills" : "Exam"}</span>
                                             <span className="dh-muted">{ago(u.createdAt)}</span>
                                         </div>
                                     </li>
@@ -157,8 +157,8 @@ export default function DashboardHome() {
                     )}
                 </section>
 
-                <section className="ad-card">
-                    <div className="ad-card-head"><div className="ad-card-title">Quick actions</div></div>
+                <section className="ppa-card">
+                    <div className="ppa-card-head"><div className="ppa-card-title">Quick actions</div></div>
                     <div className="dh-quick">
                         {quick.map(q => (
                             <Link key={q.to} to={q.to} className="dh-quick-item"><span><Icon name={q.icon} /></span>{q.label}<Icon name="chevron" size={16} className="dh-quick-go" /></Link>

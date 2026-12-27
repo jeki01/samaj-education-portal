@@ -21,10 +21,10 @@ export default function ConfirmModal({ isOpen, onOpenChange, title = "Are you su
                 {(close) => (
                     <>
                         <ModalHeader className="text-[17px] font-extrabold">{title}</ModalHeader>
-                        <ModalBody><div className="ad-modal-danger">{message || "This cannot be undone."}</div></ModalBody>
+                        <ModalBody><div className="ppa-modal-danger">{message || "This cannot be undone."}</div></ModalBody>
                         <ModalFooter>
-                            <button type="button" className="ad-btn ad-btn-outline" onClick={close} disabled={busy}>Cancel</button>
-                            <button type="button" className={`ad-btn ${tone === "danger" ? "ad-btn-danger" : "ad-btn-primary"}`} disabled={busy}
+                            <button type="button" className="ppa-btn ppa-btn-outline" onClick={close} disabled={busy}>Cancel</button>
+                            <button type="button" className={`ppa-btn ${tone === "danger" ? "ppa-btn-danger" : "ppa-btn-primary"}`} disabled={busy}
                                 onClick={async () => { setBusy(true); try { await onConfirm(); close(); } finally { setBusy(false); } }}>
                                 {busy ? "Please wait…" : confirmText}
                             </button>

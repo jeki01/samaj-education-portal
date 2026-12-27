@@ -13,5 +13,5 @@
 .ct-name { flex: 1; min-width: 0; font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ct-go { color: #c4c0d6; }
 .ct-edit { flex: 1; display: flex; gap: 6px; align-items: center; }
-.ct-edit .ad-input { height: 36px; }
-.ad-icon-btn:disabled { opacity: .35; cursor: not-allowed; }
+.ct-edit .ppa-input { height: 36px; }
+.ppa-icon-btn:disabled { opacity: .35; cursor: not-allowed; }

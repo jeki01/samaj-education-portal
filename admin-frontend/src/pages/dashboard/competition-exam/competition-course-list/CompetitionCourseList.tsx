@@ -36,15 +36,15 @@ export default function CompetitionCourseList() {
     try { await toggleStatus(id); } finally { setBusyId(""); }
   }
 
-  const newBtn = <button type="button" className="ad-btn ad-btn-primary" onClick={() => navigate("/competition-exam/create-course")}><Icon name="plus" size={16} />New competition</button>;
+  const newBtn = <button type="button" className="ppa-btn ppa-btn-primary" onClick={() => navigate("/competition-exam/create-course")}><Icon name="plus" size={16} />New competition</button>;
 
   return (
     <>
       <PageHeader title="Competitions" sub="Scheduled live tests. Start or pause an exam and see its report." actions={newBtn} />
 
-      <div className="ad-card">
-        <div className="ad-toolbar">
-          <label className="ad-search">
+      <div className="ppa-card">
+        <div className="ppa-toolbar">
+          <label className="ppa-search">
             <Icon name="search" size={16} />
             <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search exam name…" aria-label="Search competitions" />
           </label>
@@ -53,8 +53,8 @@ export default function CompetitionCourseList() {
         {loading ? <TableSkeleton /> : rows.length === 0 ? (
           <EmptyState icon="trophy" title={q ? "No exam matches" : "No competitions yet"} sub={q ? "Try another search." : "Schedule the first live test."} action={!q && newBtn} />
         ) : (
-          <div className="ad-table-wrap">
-            <table className="ad-table">
+          <div className="ppa-table-wrap">
+            <table className="ppa-table">
               <thead>
                 <tr>
                   <th className="num">#</th>
@@ -75,20 +75,20 @@ export default function CompetitionCourseList() {
                   return (
                     <tr key={item?._id || idx}>
                       <td className="num">{idx + 1}</td>
-                      <td className="ad-td-main" data-label="Exam">
-                        <div className="ad-cell-title">{item?.examName || "Untitled exam"}</div>
-                        {upcoming && <div className="ad-cell-sub">Upcoming</div>}
+                      <td className="ppa-td-main" data-label="Exam">
+                        <div className="ppa-cell-title">{item?.examName || "Untitled exam"}</div>
+                        {upcoming && <div className="ppa-cell-sub">Upcoming</div>}
                       </td>
                       <td data-label="Schedule">
                         {when ? (
                           <div>
                             <div className="gcl-date">{when.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</div>
-                            <div className="ad-cell-sub">{when.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" })}</div>
+                            <div className="ppa-cell-sub">{when.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" })}</div>
                           </div>
                         ) : (item?.scheduleDate || "—")}
                       </td>
-                      <td className="c" data-label="Questions">{qs > 0 ? <span className="gcl-count">{qs}</span> : <span className="ad-badge ad-badge-amber ad-badge-plain">None</span>}</td>
-                      <td className="c" data-label="Fee">{Number(item?.examPrice) > 0 ? `₹${item.examPrice}` : <span className="ad-badge ad-badge-plain ad-badge-green">Free</span>}</td>
+                      <td className="c" data-label="Questions">{qs > 0 ? <span className="gcl-count">{qs}</span> : <span className="ppa-badge ppa-badge-amber ppa-badge-plain">None</span>}</td>
+                      <td className="c" data-label="Fee">{Number(item?.examPrice) > 0 ? `₹${item.examPrice}` : <span className="ppa-badge ppa-badge-plain ppa-badge-green">Free</span>}</td>
                       <td data-label="Status">
                         <button type="button" className={`gcl-pill-btn ${live ? "live" : "paused"}`} disabled={busyId === item?._id}
                           onClick={() => { if (live) { setPauseTargetId(item._id); pause.onOpen(); } else { runToggle(item._id); } }}
@@ -96,11 +96,11 @@ export default function CompetitionCourseList() {
                           <Icon name={live ? "pause" : "play"} size={12} />{busyId === item?._id ? "Saving…" : live ? "Live" : "Paused"}
                         </button>
                       </td>
-                      <td className="r ad-td-actions">
-                        <div className="ad-actions">
-                          <button type="button" className="ad-btn ad-btn-ghost ad-btn-sm" onClick={() => navigate(`/competition-exam/report/${item?._id}`)}><Icon name="chart" size={14} />Report</button>
-                          <button type="button" className="ad-icon-btn" title="Edit" onClick={() => navigate(`/competition-exam/${item?._id}`)}><Icon name="edit" size={17} /></button>
-                          <button type="button" className="ad-icon-btn danger" title="Delete" onClick={() => { setdeleteId(item?._id); del.onOpen(); }}><Icon name="trash" size={17} /></button>
+                      <td className="r ppa-td-actions">
+                        <div className="ppa-actions">
+                          <button type="button" className="ppa-btn ppa-btn-ghost ppa-btn-sm" onClick={() => navigate(`/competition-exam/report/${item?._id}`)}><Icon name="chart" size={14} />Report</button>
+                          <button type="button" className="ppa-icon-btn" title="Edit" onClick={() => navigate(`/competition-exam/${item?._id}`)}><Icon name="edit" size={17} /></button>
+                          <button type="button" className="ppa-icon-btn danger" title="Delete" onClick={() => { setdeleteId(item?._id); del.onOpen(); }}><Icon name="trash" size={17} /></button>
                         </div>
                       </td>
                     </tr>

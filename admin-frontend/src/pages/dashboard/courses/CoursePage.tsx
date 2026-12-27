@@ -94,17 +94,17 @@ function TypeColumn({ title, kind, items, selectedId, disabled, hint, onPick, on
     };
 
     return (
-        <section className={`ad-card ct-col ${disabled ? "is-disabled" : ""}`}>
-            <div className="ad-card-head">
-                <div className="ad-card-title ct-title">{title}</div>
-                <button type="button" className="ad-btn ad-btn-ghost ad-btn-sm" disabled={disabled} onClick={() => setAdding(a => !a)}>
+        <section className={`ppa-card ct-col ${disabled ? "is-disabled" : ""}`}>
+            <div className="ppa-card-head">
+                <div className="ppa-card-title ct-title">{title}</div>
+                <button type="button" className="ppa-btn ppa-btn-ghost ppa-btn-sm" disabled={disabled} onClick={() => setAdding(a => !a)}>
                     <Icon name={adding ? "close" : "plus"} size={14} />{adding ? "Cancel" : "Add"}
                 </button>
             </div>
             {adding && (
                 <form className="ct-add" onSubmit={(e) => { e.preventDefault(); save(); }}>
-                    <input autoFocus className="ad-input" placeholder={kind === "Category" ? "Category name, e.g. School" : "Sub-category name, e.g. Class 10"} value={name} onChange={e => setName(e.target.value)} />
-                    <button type="submit" className="ad-btn ad-btn-primary" disabled={!name.trim() || busy}>{busy ? "Saving…" : "Save"}</button>
+                    <input autoFocus className="ppa-input" placeholder={kind === "Category" ? "Category name, e.g. School" : "Sub-category name, e.g. Class 10"} value={name} onChange={e => setName(e.target.value)} />
+                    <button type="submit" className="ppa-btn ppa-btn-primary" disabled={!name.trim() || busy}>{busy ? "Saving…" : "Save"}</button>
                 </form>
             )}
             {items.length === 0 ? (
@@ -116,16 +116,16 @@ function TypeColumn({ title, kind, items, selectedId, disabled, hint, onPick, on
                             onClick={() => { if (onPick && editId !== item._id) onPick(item); }}>
                             {editId === item._id ? (
                                 <form className="ct-edit" onSubmit={(e) => { e.preventDefault(); update(); }} onClick={e => e.stopPropagation()}>
-                                    <input autoFocus className="ad-input" value={editName} onChange={e => setEditName(e.target.value)} />
-                                    <button type="submit" className="ad-btn ad-btn-primary ad-btn-sm" disabled={busy}>Save</button>
-                                    <button type="button" className="ad-btn ad-btn-outline ad-btn-sm" onClick={() => setEditId("")}>Cancel</button>
+                                    <input autoFocus className="ppa-input" value={editName} onChange={e => setEditName(e.target.value)} />
+                                    <button type="submit" className="ppa-btn ppa-btn-primary ppa-btn-sm" disabled={busy}>Save</button>
+                                    <button type="button" className="ppa-btn ppa-btn-outline ppa-btn-sm" onClick={() => setEditId("")}>Cancel</button>
                                 </form>
                             ) : (
                                 <>
                                     <span className="ct-name">{item.name}</span>
-                                    <span className="ad-actions" onClick={e => e.stopPropagation()}>
-                                        <button type="button" className="ad-icon-btn" title="Rename" onClick={() => { setEditId(item._id); setEditName(item.name); }}><Icon name="edit" size={16} /></button>
-                                        <button type="button" className="ad-icon-btn danger" title={canDelete && !canDelete(item) ? "Delete its sub-categories first" : "Delete"}
+                                    <span className="ppa-actions" onClick={e => e.stopPropagation()}>
+                                        <button type="button" className="ppa-icon-btn" title="Rename" onClick={() => { setEditId(item._id); setEditName(item.name); }}><Icon name="edit" size={16} /></button>
+                                        <button type="button" className="ppa-icon-btn danger" title={canDelete && !canDelete(item) ? "Delete its sub-categories first" : "Delete"}
                                             disabled={canDelete ? !canDelete(item) : false} onClick={() => onDelete(item)}><Icon name="trash" size={16} /></button>
                                     </span>
                                     {onPick && <Icon name="chevron" size={16} className="ct-go" />}

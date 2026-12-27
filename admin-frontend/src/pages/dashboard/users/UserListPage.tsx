@@ -54,16 +54,16 @@ export default function UserListPage() {
             <PageHeader
                 title="Users"
                 sub={loading && !total ? "\u00a0" : `${total.toLocaleString("en-IN")} ${mode ? `${mode} ` : ""}user${total === 1 ? "" : "s"}${search ? ` matching “${search}”` : ""}`}
-                actions={<button type="button" className="ad-btn ad-btn-outline" onClick={exportExcel} disabled={exporting || total === 0}><Icon name="download" size={15} />{exporting ? "Exporting…" : "Export Excel"}</button>}
+                actions={<button type="button" className="ppa-btn ppa-btn-outline" onClick={exportExcel} disabled={exporting || total === 0}><Icon name="download" size={15} />{exporting ? "Exporting…" : "Export Excel"}</button>}
             />
 
-            <div className="ad-card">
-                <div className="ad-toolbar">
-                    <label className="ad-search">
+            <div className="ppa-card">
+                <div className="ppa-toolbar">
+                    <label className="ppa-search">
                         <Icon name="search" size={16} />
                         <input value={search} onChange={e => handleSearchChange(e.target.value)} placeholder="Search name, mobile, email, city…" aria-label="Search users" />
                     </label>
-                    <div className="ad-seg" role="tablist" aria-label="Filter by mode">
+                    <div className="ppa-seg" role="tablist" aria-label="Filter by mode">
                         {modes.map(m => <button key={m.id || "all"} type="button" className={mode === m.id ? "on" : ""} onClick={() => changeMode(m.id)}>{m.label}</button>)}
                     </div>
                 </div>
@@ -71,8 +71,8 @@ export default function UserListPage() {
                 {loading ? <TableSkeleton rows={8} /> : users.length === 0 ? (
                     <EmptyState icon="users" title="No users found" sub={search ? "Try another search." : "New sign-ups will appear here."} />
                 ) : (
-                    <div className="ad-table-wrap">
-                        <table className="ad-table">
+                    <div className="ppa-table-wrap">
+                        <table className="ppa-table">
                             <thead>
                                 <tr>
                                     <th className="num">#</th>
@@ -90,28 +90,28 @@ export default function UserListPage() {
                                 {users.map((u, idx) => (
                                     <tr key={u._id}>
                                         <td className="num">{startIdx + idx + 1}</td>
-                                        <td className="ad-td-main" data-label="User">
+                                        <td className="ppa-td-main" data-label="User">
                                             <div className="ul-user">
                                                 <span className="ul-avatar">{initials(u)}</span>
                                                 <div className="min-w-0">
-                                                    <div className="ad-cell-title ul-trunc">{fullName(u)}</div>
-                                                    <div className="ad-cell-sub ul-trunc">{u.email || "—"}</div>
+                                                    <div className="ppa-cell-title ul-trunc">{fullName(u)}</div>
+                                                    <div className="ppa-cell-sub ul-trunc">{u.email || "—"}</div>
                                                 </div>
                                             </div>
                                         </td>
                                         <td data-label="Mobile">{u.mobileNo || "—"}</td>
-                                        <td data-label="Mode"><span className={`ad-badge ad-badge-plain ${u.examType === "skills" ? "ad-badge-green" : "ad-badge-violet"}`}>{u.examType === "skills" ? "Skills" : u.examType === "exam" ? "Exam" : (u.examType || "—")}</span></td>
-                                        <td data-label="Class" className="ul-nowrap">{u.currentClass ? <span>{u.currentClass}{u.board ? <span className="ad-cell-sub"> · {u.board}</span> : null}</span> : <span className="ul-muted">—</span>}</td>
-                                        <td data-label="Place" className="ad-hide-m"><span className="ul-trunc ul-place">{place(u)}</span></td>
-                                        <td className="c ad-hide-m" data-label="Verified">
+                                        <td data-label="Mode"><span className={`ppa-badge ppa-badge-plain ${u.examType === "skills" ? "ppa-badge-green" : "ppa-badge-violet"}`}>{u.examType === "skills" ? "Skills" : u.examType === "exam" ? "Exam" : (u.examType || "—")}</span></td>
+                                        <td data-label="Class" className="ul-nowrap">{u.currentClass ? <span>{u.currentClass}{u.board ? <span className="ppa-cell-sub"> · {u.board}</span> : null}</span> : <span className="ul-muted">—</span>}</td>
+                                        <td data-label="Place" className="ppa-hide-m"><span className="ul-trunc ul-place">{place(u)}</span></td>
+                                        <td className="c ppa-hide-m" data-label="Verified">
                                             <span className="ul-ver">
                                                 <span className={u.isMobileVerified ? "on" : ""} title={u.isMobileVerified ? "Mobile verified" : "Mobile not verified"}>Mobile</span>
                                                 <span className={u.isEmailVerified ? "on" : ""} title={u.isEmailVerified ? "Email verified" : "Email not verified"}>Email</span>
                                             </span>
                                         </td>
-                                        <td data-label="Joined" className="ul-muted ul-nowrap ad-hide-m">{u.createdAt ? formatDateToDDMMYYYY(u.createdAt) : "—"}</td>
-                                        <td className="r ad-td-actions">
-                                            <button type="button" className="ad-btn ad-btn-ghost ad-btn-sm" onClick={() => { fetchUserDetail(u._id); onOpen(); }}><Icon name="eye" size={14} />View</button>
+                                        <td data-label="Joined" className="ul-muted ul-nowrap ppa-hide-m">{u.createdAt ? formatDateToDDMMYYYY(u.createdAt) : "—"}</td>
+                                        <td className="r ppa-td-actions">
+                                            <button type="button" className="ppa-btn ppa-btn-ghost ppa-btn-sm" onClick={() => { fetchUserDetail(u._id); onOpen(); }}><Icon name="eye" size={14} />View</button>
                                         </td>
                                     </tr>
                                 ))}
@@ -121,9 +121,9 @@ export default function UserListPage() {
                 )}
 
                 {!loading && total > 0 && (
-                    <div className="ad-pager">
+                    <div className="ppa-pager">
                         <span>Showing {startIdx + 1}–{Math.min(page * limit, total)} of {total.toLocaleString("en-IN")}</span>
-                        <div className="ad-pager-btns">
+                        <div className="ppa-pager-btns">
                             <button type="button" disabled={page <= 1} onClick={() => goToPage(page - 1)} aria-label="Previous page">‹</button>
                             {pages.map(p => <button type="button" key={p} className={p === page ? "on" : ""} onClick={() => goToPage(p)}>{p}</button>)}
                             <button type="button" disabled={page >= totalPages} onClick={() => goToPage(page + 1)} aria-label="Next page">›</button>
@@ -145,7 +145,7 @@ export default function UserListPage() {
                             </ModalHeader>
                             <ModalBody className="py-5">
                                 {detailLoading || !selectedUser ? (
-                                    <div className="flex flex-col gap-3">{[0, 1, 2, 3].map(i => <div key={i} className="ad-skel" style={{ height: 40 }} />)}</div>
+                                    <div className="flex flex-col gap-3">{[0, 1, 2, 3].map(i => <div key={i} className="ppa-skel" style={{ height: 40 }} />)}</div>
                                 ) : (
                                     <div className="ul-detail">
                                         <Section title="Contact" rows={[

@@ -21,14 +21,14 @@ export default function SkillCourseList() {
     return s ? list.filter(c => (c?.SkillName || "").toLowerCase().includes(s)) : list;
   }, [GovListData, q]);
 
-  const newBtn = <button type="button" className="ad-btn ad-btn-primary" onClick={() => navigate("/skill-course/create-course?type=create")}><Icon name="plus" size={16} />New skill course</button>;
+  const newBtn = <button type="button" className="ppa-btn ppa-btn-primary" onClick={() => navigate("/skill-course/create-course?type=create")}><Icon name="plus" size={16} />New skill course</button>;
 
   return (
     <>
       <PageHeader title="Skill courses" sub="Trade courses with an e-book, video lectures and a final assessment." actions={newBtn} />
-      <div className="ad-card">
-        <div className="ad-toolbar">
-          <label className="ad-search">
+      <div className="ppa-card">
+        <div className="ppa-toolbar">
+          <label className="ppa-search">
             <Icon name="search" size={16} />
             <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search skill course…" aria-label="Search skill courses" />
           </label>
@@ -36,8 +36,8 @@ export default function SkillCourseList() {
         {loading ? <TableSkeleton /> : rows.length === 0 ? (
           <EmptyState icon="tool" title={q ? "No course matches" : "No skill courses yet"} sub={q ? "Try another search." : "Add a trade course like Welding or Tailoring."} action={!q && newBtn} />
         ) : (
-          <div className="ad-table-wrap">
-            <table className="ad-table">
+          <div className="ppa-table-wrap">
+            <table className="ppa-table">
               <thead>
                 <tr>
                   <th className="num">#</th>
@@ -57,20 +57,20 @@ export default function SkillCourseList() {
                   return (
                     <tr key={item?._id || idx}>
                       <td className="num">{idx + 1}</td>
-                      <td className="ad-td-main" data-label="Course">
+                      <td className="ppa-td-main" data-label="Course">
                         <div className="gcl-course">
                           {item?.SkillcourseImages ? <img src={mediaUrl(item.SkillcourseImages)} alt="" className="gcl-thumb" loading="lazy" onError={(e) => { e.currentTarget.style.visibility = "hidden"; }} /> : <span className="gcl-thumb gcl-thumb-ph"><Icon name="tool" size={16} /></span>}
-                          <div className="ad-cell-title">{item?.SkillName || "Untitled course"}</div>
+                          <div className="ppa-cell-title">{item?.SkillName || "Untitled course"}</div>
                         </div>
                       </td>
-                      <td className="c" data-label="E-Book">{item?.ebook ? <span className="ad-dot-yes"><Icon name="check" size={13} /></span> : <span className="ad-dot-no"><Icon name="x" size={12} /></span>}</td>
-                      <td className="c" data-label="Lectures">{lec ? <span className="gcl-count">{lec}</span> : <span className="ad-dot-no"><Icon name="x" size={12} /></span>}</td>
-                      <td className="c" data-label="Questions">{qs ? <span className="gcl-count">{qs}</span> : <span className="ad-dot-no"><Icon name="x" size={12} /></span>}</td>
-                      <td data-label="Ready?">{ready ? <span className="ad-badge ad-badge-green">Complete</span> : <span className="ad-badge ad-badge-amber">Incomplete</span>}</td>
-                      <td className="r ad-td-actions">
-                        <div className="ad-actions">
-                          <button type="button" className="ad-icon-btn" title="Edit" onClick={() => navigate(`/skill-course/${item?._id}`)}><Icon name="edit" size={17} /></button>
-                          <button type="button" className="ad-icon-btn danger" title="Delete" onClick={() => { setdeleteId(item?._id); onOpen(); }}><Icon name="trash" size={17} /></button>
+                      <td className="c" data-label="E-Book">{item?.ebook ? <span className="ppa-dot-yes"><Icon name="check" size={13} /></span> : <span className="ppa-dot-no"><Icon name="x" size={12} /></span>}</td>
+                      <td className="c" data-label="Lectures">{lec ? <span className="gcl-count">{lec}</span> : <span className="ppa-dot-no"><Icon name="x" size={12} /></span>}</td>
+                      <td className="c" data-label="Questions">{qs ? <span className="gcl-count">{qs}</span> : <span className="ppa-dot-no"><Icon name="x" size={12} /></span>}</td>
+                      <td data-label="Ready?">{ready ? <span className="ppa-badge ppa-badge-green">Complete</span> : <span className="ppa-badge ppa-badge-amber">Incomplete</span>}</td>
+                      <td className="r ppa-td-actions">
+                        <div className="ppa-actions">
+                          <button type="button" className="ppa-icon-btn" title="Edit" onClick={() => navigate(`/skill-course/${item?._id}`)}><Icon name="edit" size={17} /></button>
+                          <button type="button" className="ppa-icon-btn danger" title="Delete" onClick={() => { setdeleteId(item?._id); onOpen(); }}><Icon name="trash" size={17} /></button>
                         </div>
                       </td>
                     </tr>

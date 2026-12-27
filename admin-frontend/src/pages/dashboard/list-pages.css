@@ -3,7 +3,7 @@
 @media (min-width: 900px) { .gcl-filters { grid-template-columns: repeat(4, minmax(0, 1fr)) auto; } }
 .gcl-filter-btns { display: flex; gap: 8px; grid-column: 1 / -1; }
 @media (min-width: 900px) { .gcl-filter-btns { grid-column: auto; } }
-.gcl-filter-btns .ad-btn { flex: 1; }
+.gcl-filter-btns .ppa-btn { flex: 1; }
 .gcl-course { display: flex; align-items: center; gap: 12px; min-width: 220px; }
 .gcl-thumb { width: 64px; height: 40px; flex-shrink: 0; border-radius: 8px; object-fit: cover; background: #f3efff; }
 .gcl-thumb-ph { display: grid; place-items: center; color: #8b5cf6; }
