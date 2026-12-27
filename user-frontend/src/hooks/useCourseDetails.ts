@@ -10,6 +10,7 @@ export default function useCourseDetails() {
     const slug = useParams();
     const [courseDetails, setCourseDetails] = useState(initCourseDetailsVal);
 
+    const [loading, setLoading] = useState(true);
     async function handleGetCourseDetails() {
         try {
             const resp = await getByIdCourseDetails(slug?.id || "");
@@ -19,6 +20,8 @@ export default function useCourseDetails() {
             const err = error as ErrResp;
             toast.error(err?.response?.data?.message);
             checkAuthUserHelper(err);
+        } finally {
+            setLoading(false);
         }
     }
 
@@ -26,7 +29,8 @@ export default function useCourseDetails() {
         handleGetCourseDetails()
     }, [])
     return {
-        courseDetails
+        courseDetails,
+        loading
     }
 }
 

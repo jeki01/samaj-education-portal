@@ -125,3 +125,6 @@ export interface FinalSubmitTest_BodyData {
     attemptId?: string,
     testTakeTime?: number
 }
+export const getSkillCertificates = () => {
+    return axiosInstance.get("/v1/SkillCourse/Certificate")
+}

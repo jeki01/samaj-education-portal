@@ -1,49 +1,43 @@
-import DownloadIcon from "@/svg/DownloadIcon";
 import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import CertificatePreview from "./CertificatePreview";
 import CertificatePrint from "./CertificatePrint";
-export default function CertificateMain() {
+
+interface Props {
+    name: string;
+    course: string;
+    date: string;
+}
+
+export default function CertificateMain({ name, course, date }: Props) {
     const printRef = useRef<HTMLDivElement>(null);
+    const [busy, setBusy] = useState(false);
+
     const handleDownload = async () => {
-        if (!printRef.current) return;
-
-        const element = printRef.current;
-        await document.fonts.ready;
-
-        const canvas = await html2canvas(element, {
-            scale: 3, // High resolution
-            useCORS: true,
-            backgroundColor: "#ffffff",
-        });
-
-        const imgData = canvas.toDataURL("image/png");
-
-        const pdf = new jsPDF({
-            orientation: "landscape",
-            unit: "px",
-            format: [1152, 556],
-        });
-
-        pdf.addImage(imgData, "PNG", 0, 0, 1152, 556);
-        pdf.save("certificate.pdf");
+        if (!printRef.current || busy) return;
+        setBusy(true);
+        try {
+            await document.fonts.ready;
+            const canvas = await html2canvas(printRef.current, { scale: 3, useCORS: true, backgroundColor: "#ffffff" });
+            const pdf = new jsPDF({ orientation: "landscape", unit: "px", format: [1152, 556] });
+            pdf.addImage(canvas.toDataURL("image/png"), "PNG", 0, 0, 1152, 556);
+            const slug = course.replace(/\(.*?\)/g, "").replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").toLowerCase() || "course";
+            pdf.save(`certificate-${slug}.pdf`);
+        } finally {
+            setBusy(false);
+        }
     };
-    return (
-        <>
-            <CertificatePreview
-                name="John Doe"
-                date="10 January, 2026"
-                course="ReactJS"
-            />
 
-            <CertificatePrint
-                ref={printRef}
-                name="John Doe"
-                date="10 January, 2026"
-                course="ReactJS"
-            />
-            <button type="button" onClick={handleDownload} className="text-[14px] flex items-center justify-center gap-2 w-full max-w-[1152px] mx-auto my-4 rounded-md text-white font-medium bg-[linear-gradient(180deg,#A674F9,#7235D8)] py-2 px-4"><DownloadIcon /> Download Certificate</button>
-        </>
-    )
+    return (
+        <div className="sx-cert-view">
+            <div className="sx-cert-frame">
+                <CertificatePreview name={name} date={date} course={course} />
+            </div>
+            <CertificatePrint ref={printRef} name={name} date={date} course={course} />
+            <button type="button" onClick={handleDownload} disabled={busy} className="tp-btn tp-btn-primary sx-cert-download">
+                {busy ? "Preparing PDF…" : "⬇ Download certificate (PDF)"}
+            </button>
+        </div>
+    );
 }

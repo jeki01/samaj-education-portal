@@ -11,6 +11,7 @@ export default function useBundleDetails() {
     const [bundleDetails, setBundleDetails] = useState(initBundleDetailsVal);
     const { verify } = useContext(AuthContext);
 
+    const [loading, setLoading] = useState(true);
     async function handleGetAllPlans() {
         try {
             const resp = await getByIdBundles(slug?.id || "");
@@ -20,6 +21,8 @@ export default function useBundleDetails() {
             const err = error as ErrResp;
             toast.error(err?.response?.data?.message);
             checkAuthUserHelper(err);
+        } finally {
+            setLoading(false);
         }
     }
 
@@ -31,7 +34,7 @@ export default function useBundleDetails() {
         try {
             const resp = await buyBundle(data);
             toast.success(resp?.data?.message);
-            handleGetAllPlans();
+            await handleGetAllPlans();
             verify();
         } catch (error) {
             const err = error as ErrResp;
@@ -42,6 +45,7 @@ export default function useBundleDetails() {
 
     return {
         bundleDetails,
+        loading,
         handleBuyPlan
     }
 }

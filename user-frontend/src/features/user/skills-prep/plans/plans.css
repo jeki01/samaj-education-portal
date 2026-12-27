@@ -26,3 +26,12 @@
 .pl-features span { width: 22px; text-align: center; }
 .pl-actions { margin-top: auto; padding-top: 6px; display: grid; grid-template-columns: 1fr 1.3fr; gap: 8px; }
 .pl-actions .tp-btn { display: flex; align-items: center; justify-content: center; }
+.pl-skeleton { height: 520px; border-radius: 20px; }
+.pl-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.pl-chips span { font-size: 12px; font-weight: 600; color: #5b21b6; background: #f5f3ff; border: 1px solid #ede4ff; padding: 4px 10px; border-radius: 999px; }
+.pl-actions .tp-btn:disabled { opacity: .7; }
+@media (min-width: 900px) {
+    .pl-card-compact { flex-direction: row; }
+    .pl-card-compact .pl-media { width: 46%; flex-shrink: 0; }
+    .pl-card-compact .pl-media img { height: 100%; aspect-ratio: auto; min-height: 220px; }
+}

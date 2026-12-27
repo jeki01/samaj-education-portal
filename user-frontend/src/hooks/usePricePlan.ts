@@ -10,6 +10,7 @@ export default function usePricePlan() {
     const slug = useParams();
     const [bundleList, setBundleList] = useState<BundleList[]>([]);
     const { verify } = useContext(AuthContext);
+    const [loading, setLoading] = useState(true);
 
     async function handleGetAllPlans() {
         try {
@@ -20,6 +21,8 @@ export default function usePricePlan() {
             const err = error as ErrResp;
             toast.error(err?.response?.data?.message);
             checkAuthUserHelper(err);
+        } finally {
+            setLoading(false);
         }
     }
 
@@ -31,12 +34,14 @@ export default function usePricePlan() {
         try {
             const resp = await buyBundle(data);
             toast.success(resp?.data?.message);
-            handleGetAllPlans();
+            await handleGetAllPlans();
             verify();
+            return true;
         } catch (error) {
             const err = error as ErrResp;
             toast.error(err?.response?.data?.message);
             checkAuthUserHelper(err);
+            return false;
         }
     }
 
@@ -44,6 +49,7 @@ export default function usePricePlan() {
     return {
         slug,
         bundleList,
+        loading,
         handleBuyPlan
     }
 }

@@ -33,15 +33,19 @@ export default function useSkillMyLearning() {
 
     return {
         skillPurchasedCourseList,
-        loading
+        loading,
+        reload: handleGetPurchasedCourses
     }
 }
 
-interface SkillPurchasedCoursesI {
+export interface SkillPurchasedCoursesI {
     _id: string;
     SkillcourseImages: string;
     SkillName: string;
     status?: number;
+    lecturesTotal?: number;
+    lecturesDone?: number;
+    assessmentPercentage?: number | null;
     bundle: {
         bundleId: string;
         bundleName: string;
