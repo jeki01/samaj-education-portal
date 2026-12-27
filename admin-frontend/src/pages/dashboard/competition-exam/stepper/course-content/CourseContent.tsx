@@ -1,4 +1,3 @@
-
 import CancelBlackIcon from "@/svg/CancelBlackIcon"
 import { useParams } from "react-router"
 import UseCourseDetails from "./useCourseDetails"
@@ -44,7 +43,7 @@ export default function CourseContent({ handleCancelCourse, EditCourse, publishe
             <div className="w-[314px]">
               {formik?.values?.courseImages &&
                 (typeof formik?.values?.courseImages === "string" ? (
-                  <img src={import.meta.env.VITE_BASE_URL_MEDIA + "/" + formik?.values?.courseImages} alt="sd" />
+                  <img src={mediaUrl(formik?.values?.courseImages as string)} alt="sd" />
                 ) : (
                   <img src={URL.createObjectURL(formik?.values?.courseImages)} alt="sd" />
                 ))
@@ -70,8 +69,8 @@ export default function CourseContent({ handleCancelCourse, EditCourse, publishe
           {/* <CourseContentSection
             ebook={formik.values?.ebook ? 1 : 0}
             studyNotes={formik.values?.studyNotes ? 1 : 0}
-            videoLecture={formik.values.videoLectures.length}
-            testSeries={formik.values.testSeries.length}
+            videoLecture={formik.values.videoLectures?.length ?? 0}
+            testSeries={formik.values.testSeries?.length ?? 0}
             categoryType={formik.values.categoryType}
             formik={formik}
             handleInputChange={handleInputChange}

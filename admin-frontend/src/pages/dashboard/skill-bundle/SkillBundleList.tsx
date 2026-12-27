@@ -1,121 +1,69 @@
-import DeleteIcon from "@/svg/DeleteIcon";
-import EditPrimaryIcon from "@/svg/EditPrimaryIcon";
-import {
-  Button,
-  Modal,
-  ModalBody,
-  ModalContent,
-  ModalFooter,
-  ModalHeader,
-  useDisclosure,
-} from "@heroui/react";
-import ColumnFrame from "../components/ColumnFrame";
+import { mediaUrl } from "@/helper/global.helper";
+import ConfirmModal from "@/ui/admin/ConfirmModal";
+import Icon from "@/ui/admin/Icon";
+import PageHeader from "@/ui/admin/PageHeader";
+import { EmptyState, TableSkeleton } from "@/ui/admin/States";
+import { useDisclosure } from "@heroui/react";
+import "../list-pages.css";
 import CreateBundleModal from "./CreateBundleModal";
-import "./gov-course-list.css";
 import useSkill from "./hook/useSkill";
 
 export default function SkillBundleList() {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
-  const { skillBundleList, formik, courseList,
-    isOpenC,
-    onOpenC,
-    onOpenChangeC,
-    handleEditBundle,
-    handleDeleteBundleItem
-  } = useSkill();
+  const { skillBundleList, loading, formik, courseList, isOpenC, onOpenC, onOpenChangeC, handleEditBundle, handleDeleteBundleItem } = useSkill();
+  const newBtn = <button type="button" className="ad-btn ad-btn-primary" onClick={() => onOpenC()}><Icon name="plus" size={16} />New bundle</button>;
 
-  function handleAddNewField() { onOpenC() }
   return (
     <>
-      <div className="create-course-base p-8">
-
-        <ColumnFrame
-          title="Bundle List"
-          col_type="start"
-          handleAddNew={handleAddNewField}
-          base="!w-full !max-w-full gov--course--base"
-          headbar="rounded-tr-[12px]"
-          bodyClass=" h-auto gov--course--table-body"
-        >
-          <ul>
-            {/* <thead> */}
-            <li className="flex justify-between items-center px-4 h-[60px] bg-[#6633CC0D] font-semibold  border-t border-b border=[#CFD1DD]">
-              <span className="w-[50px] course--list--head">S.No.</span>
-              <span className="w-[150px] flex items-center justify-start course--list--head">Name </span>
-              <span className="w-[150px] flex items-center justify-center course--list--head">Price </span>
-              <span className="w-[150px] flex items-center justify-center course--list--head">Course Count  </span>
-              <span className="w-[150px] flex items-center justify-center course--list--head">Total time  </span>
-              <span className="w-[150px] flex items-center justify-center course--list--head">Action</span>
-            </li>
-            <div className="gov-course-list-body">
-              {
-                skillBundleList.length > 0 &&
-                skillBundleList.map((item, idx) => {
-                  return <li key={idx} className={`h-[60px] border-b border-[#CFD1DD] border-t-0 flex items-center justify-between px-4 hover:bg-[#6633CC0D] ${Number(1) === 1 ? "bg-[#6633CC0D]" : ""}`}>
-                    <div className="flex-1 flex xl:text-[16px] text-[14px] max-w-[50px] gov--course--list--item---cell">{idx + 1}</div>
-                    <div className="flex-1 xl:text-[16px] text-[14px] w-[150px] truncate flex items-center justify-start gov--course--list--item---cell" title={item?.BundleName || "-"}>{item?.BundleName || "-"}</div>
-                    <div className="flex-1 xl:text-[16px] text-[14px] w-[150px] flex items-center justify-center gov--course--list--item---cell">
-                      {item?.price}
-                    </div>
-                    <div className="flex-1 xl:text-[16px] text-[14px] w-[150px] flex items-center justify-center gov--course--list--item---cell">
-                      {item?.SkillCourseId.length}
-                    </div>
-                    <div className="flex-1 xl:text-[16px] text-[14px] w-[150px] flex items-center justify-center gov--course--list--item---cell">
-                      {item?.TimeInHours || "-"}
-                    </div>
-                    <div className="flex-1 gap-x-4 max-w-[150px] flex items-center justify-center">
-                      <button onClick={() => {
-                        handleEditBundle(item?._id)
-                      }}>
-                        <EditPrimaryIcon />
-                      </button>
-                      <button onClick={() => {
-                        formik.setFieldValue("id", item?._id);
-                        onOpen()
-                      }}>
-                        <DeleteIcon />
-                      </button>
-                    </div>
-                  </li>
-                })
-              }
-            </div>
-          </ul>
-        </ColumnFrame>
-
-        <Modal isOpen={isOpen} onOpenChange={onOpenChange} disableAnimation={true} onClose={() => { formik.setFieldValue("id", "") }}>
-          <ModalContent>
-            {(onClose) => (
-              <>
-                <ModalHeader className="flex flex-col gap-1">Are you sure?</ModalHeader>
-                <ModalBody>
-                  <p>
-                    Delete this Bundle
-                  </p>
-                </ModalBody>
-                <ModalFooter>
-                  <Button color="danger" variant="light" onPress={onClose}>
-                    Close
-                  </Button>
-                  <Button color="primary" onPress={async () => {
-                    await handleDeleteBundleItem()
-                    onClose()
-                  }}>
-                    Delete
-                  </Button>
-                </ModalFooter>
-              </>
-            )}
-          </ModalContent>
-        </Modal>
-
-        <CreateBundleModal
-          isOpen={isOpenC}
-          onOpenChange={onOpenChangeC}
-          formik={formik}
-          courseList={courseList}
-        />
+      <PageHeader title="Skill bundles" sub="Group skill courses into a bundle that students can enroll in." actions={newBtn} />
+      <div className="ad-card">
+        {loading ? <TableSkeleton rows={3} /> : skillBundleList.length === 0 ? (
+          <EmptyState icon="package" title="No bundles yet" sub="Create a bundle and add skill courses to it." action={newBtn} />
+        ) : (
+          <div className="ad-table-wrap">
+            <table className="ad-table">
+              <thead>
+                <tr>
+                  <th className="num">#</th>
+                  <th>Bundle</th>
+                  <th className="c">Price</th>
+                  <th className="c">Courses</th>
+                  <th className="c">Total time</th>
+                  <th className="r">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {skillBundleList.map((item, idx) => (
+                  <tr key={item?._id || idx}>
+                    <td className="num">{idx + 1}</td>
+                    <td className="ad-td-main" data-label="Bundle">
+                      <div className="gcl-course">
+                        {item?.BundleImages ? <img src={mediaUrl(item.BundleImages)} alt="" className="gcl-thumb" loading="lazy" onError={(e) => { e.currentTarget.style.visibility = "hidden"; }} /> : <span className="gcl-thumb gcl-thumb-ph"><Icon name="package" size={16} /></span>}
+                        <div className="min-w-0">
+                          <div className="ad-cell-title">{item?.BundleName || "Untitled bundle"}</div>
+                          {item?.tagline && <div className="ad-cell-sub">{item.tagline}</div>}
+                        </div>
+                      </div>
+                    </td>
+                    <td className="c" data-label="Price">{Number(item?.price) > 0 ? `₹${item.price}` : <span className="ad-badge ad-badge-plain ad-badge-green">Free</span>}</td>
+                    <td className="c" data-label="Courses"><span className="gcl-count">{item?.SkillCourseId?.length || 0}</span></td>
+                    <td className="c" data-label="Total time">{item?.TimeInHours || "—"}</td>
+                    <td className="r ad-td-actions">
+                      <div className="ad-actions">
+                        <button type="button" className="ad-icon-btn" title="Edit" onClick={() => handleEditBundle(item?._id)}><Icon name="edit" size={17} /></button>
+                        <button type="button" className="ad-icon-btn danger" title="Delete" onClick={() => { formik.setFieldValue("id", item?._id); onOpen(); }}><Icon name="trash" size={17} /></button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
+      <ConfirmModal isOpen={isOpen} onOpenChange={onOpenChange} title="Delete this bundle?"
+        message="Students who enrolled will lose access to the bundle's courses." onConfirm={handleDeleteBundleItem} onClose={() => formik.setFieldValue("id", "")} />
+      <CreateBundleModal isOpen={isOpenC} onOpenChange={onOpenChangeC} formik={formik} courseList={courseList} />
     </>
-  )
+  );
 }

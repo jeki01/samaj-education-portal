@@ -1,38 +1,28 @@
-import FormButton from "@/ui/button/FormButton";
-import FormInput from "@/ui/input/FormInput";
-import { Link } from "react-router";
+import AuthShell, { AuthStatus } from "@/ui/admin/AuthShell";
+import { Link, Navigate } from "react-router";
 import useLogin from "../login/hook/useLogin";
 
 export default function OTP() {
     const { otp, apiStatus, isLoading } = useLogin();
+    const email = sessionStorage.getItem("uid-ba");
+    if (!email) return <Navigate to="/" replace />;
+    const err = (otp.touched.otp || otp.submitCount > 0) && otp.errors.otp;
+
     return (
-        <>
-            <div className="h-[90px] bg-white flex justify-center">
-                <img src="/brand-logo.png" alt="logo" className="w-[227px] h-auto object-contain" />
-            </div>
-            <div className="bg-[linear-gradient(90deg,#6633CC,#9933FF)] h-[calc(100vh-90px)] min-h-96 bg-cover bg-no-repeat flex justify-center items-center">
-                <div className="bg-white rounded-[10px] drop-shadow-[0_0_4px_rgba(0,0,0,0.25)] px-6 py-10 sm:w-[495px]">
-                    <div className="text-primary  rounded-[10px] h-[78px] md:text-[36px] text-lg font-bold flex items-center justify-center">OTP</div>
-                    <form onSubmit={otp.handleSubmit}>
-                        <div className="my-4 inline-block w-full">
-                            <FormInput
-                                value={otp.values.otp}
-                                onChange={otp.handleChange}
-                                id="otp"
-                                type="number"
-                                placeholder="Enter OTP"
-                                error={otp.errors.otp}
-                            />
-                        </div>
-                        <FormButton isLoading={isLoading} text="Submit now" />
-                        <Link to={"/"} className="text-center w-full block my-2 text-primary font-semibold">Back to Login</Link>
-                        {
-                            apiStatus?.message &&
-                            <p className={`text-center my-2 ${apiStatus?.success ? "text-green-500" : "text-red-500"}`}>{apiStatus?.message}</p>
-                        }
-                    </form>
+        <AuthShell title="Enter the code" sub={`We sent a one-time code to ${email}.`}>
+            <form onSubmit={otp.handleSubmit} noValidate>
+                <div className="au-field">
+                    <label htmlFor="otp" className="au-label">One-time code</label>
+                    <input id="otp" name="otp" inputMode="numeric" autoComplete="one-time-code" maxLength={6} placeholder="••••" autoFocus
+                        className={`au-input otp ${err ? "err" : ""}`} value={otp.values.otp}
+                        onChange={(e) => otp.setFieldValue("otp", e.target.value.replace(/\D/g, "").slice(0, 6))} onBlur={otp.handleBlur} />
+                    {err && <p className="au-error">{otp.errors.otp}</p>}
                 </div>
-            </div>
-        </>
-    )
+                <button type="submit" className="au-submit" disabled={isLoading}>{isLoading ? "Verifying…" : "Verify & sign in"}</button>
+                <AuthStatus status={apiStatus} />
+                <p className="au-hint">Didn't get it? Check spam, or go back and sign in again.</p>
+                <Link to="/" className="au-back">← Back to login</Link>
+            </form>
+        </AuthShell>
+    );
 }

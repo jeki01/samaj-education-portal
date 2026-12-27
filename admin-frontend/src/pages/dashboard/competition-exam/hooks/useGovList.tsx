@@ -16,6 +16,7 @@ export interface GOVLISTINITVALI {
 export default function useGovList() {
     const [GovListData, setGovListData] = useState<ListDetails[]>([]);
     const [deleteId, setdeleteId] = useState("");
+    const [loading, setLoading] = useState(true);
 
 
     const createCourseForm = useFormik<GOVLISTINITVALI>({
@@ -37,6 +38,8 @@ export default function useGovList() {
             const err = error as ErrResp;
             toast.error(err?.response?.data?.message);
             checkAuthUserHelper(err)
+        } finally {
+            setLoading(false);
         }
     }
 
@@ -50,6 +53,8 @@ export default function useGovList() {
             const err = error as ErrResp;
             toast.error(err?.response?.data?.message);
             checkAuthUserHelper(err)
+        } finally {
+            setLoading(false);
         }
     }
 
@@ -84,6 +89,7 @@ export default function useGovList() {
 
     return {
         GovListData,
+        loading,
         deleteGovItem,
         setdeleteId,
         createCourseForm,

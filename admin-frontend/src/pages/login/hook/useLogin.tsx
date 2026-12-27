@@ -49,12 +49,11 @@ export default function useLogin() {
             setApiStatus({ ...resp.data, success: true })
             setTimeout(() => {
                 navigate("/otp")
-            }, 2000);
+            }, 700);
         } catch (error) {
             setIsLoading(false)
-            const { response } = error as ErrResp;
-            console.log("err", response.data);
-            setApiStatus(response.data)
+            const { response } = (error || {}) as Partial<ErrResp>;
+            setApiStatus(response?.data?.message ? response.data : { success: false, message: "Could not reach the server. Please check your internet and try again." })
             setTimeout(() => {
                 setApiStatus(initalStatus)
             }, 10000);
@@ -71,18 +70,17 @@ export default function useLogin() {
             }
             const resp = await otpVerification(userOtp);
             const accesstoken = resp.data?.token as string;
-            Cookies.set("bauid", accesstoken)
+            Cookies.set("bauid", accesstoken, { expires: 7, sameSite: "strict", secure: window.location.protocol === "https:" })
             sessionStorage.removeItem("uid-ba");
             setIsLoading(false)
             setApiStatus({ ...resp.data, success: true })
             setTimeout(() => {
-                window.location.href = "/course"
-            }, 2000);
+                window.location.href = "/dashboard"
+            }, 500);
         } catch (error) {
             setIsLoading(false)
-            const { response } = error as ErrResp;
-            console.log("otp err", response.data);
-            setApiStatus(response.data)
+            const { response } = (error || {}) as Partial<ErrResp>;
+            setApiStatus(response?.data?.message ? response.data : { success: false, message: "Could not reach the server. Please check your internet and try again." })
             setTimeout(() => {
                 setApiStatus(initalStatus)
             }, 10000);

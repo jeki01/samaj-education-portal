@@ -1,22 +1,16 @@
-import AddPrimaryIcon from "@/svg/AddPrimaryIcon";
+import Icon from "@/ui/admin/Icon";
 import type { ColumnFrameIProp } from "../types/common.types";
 
-export default function ColumnFrame({ title, handleAddNew, children, col_type, isAddBtn = true, base, headbar, bodyClass }: ColumnFrameIProp) {
+export default function ColumnFrame({ title, handleAddNew, children, isAddBtn = true, base, bodyClass }: ColumnFrameIProp) {
     return (
-        <>
-            <div className={`lg:max-w-[534px] lg:w-[534px] max-w-full w-full ${base || ""}`}>
-                <div className={`h-[56px] bg-[linear-gradient(#6633CC,#9933FF)] border border-r border-[#CFD1DD] flex justify-between items-center xl:px-14 px-4 ${col_type === "start" ? "rounded-tl-xl" : col_type === "end" ? "rounded-tr-xl" : ""} ${headbar || ""}`}>
-                    <h2 className="xl:text-lg text-[14px] text-white font-semibold capitalize">{title}</h2>
-                    {
-                        isAddBtn === true &&
-                        <button className="text-sm flex items-center bg-white px-4 py-2 rounded-full gap-x-2 font-medium" onClick={handleAddNew}>
-                            Add New
-                            <AddPrimaryIcon/>
-                        </button>
-                    }
-                </div>
-                <div className={`bg-white min-h-[calc(100vh-162px)] border border-r border-[#CFD1DD] ${bodyClass || ""}`}>{children}</div>
+        <div className={`ad-card w-full overflow-hidden ${base || ""}`}>
+            <div className="ad-card-head">
+                <h2 className="ad-card-title capitalize">{title}</h2>
+                {isAddBtn === true && (
+                    <button type="button" className="ad-btn ad-btn-ghost ad-btn-sm" onClick={handleAddNew}><Icon name="plus" size={14} />Add new</button>
+                )}
             </div>
-        </>
-    )
+            <div className={`overflow-x-auto ${bodyClass || ""}`}>{children}</div>
+        </div>
+    );
 }

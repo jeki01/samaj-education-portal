@@ -29,7 +29,7 @@ export default function CreateBundleModal({
 
 
     return (
-        <Modal isOpen={isOpen} onOpenChange={onOpenChange} disableAnimation size="4xl" onClose={() => { formik.resetForm() }}>
+        <Modal isOpen={isOpen} onOpenChange={onOpenChange} disableAnimation size="4xl" scrollBehavior="inside" onClose={() => { formik.resetForm() }}>
             <ModalContent>
                 {() => (
                     <>
@@ -38,7 +38,7 @@ export default function CreateBundleModal({
                         </ModalHeader>
 
                         <ModalBody>
-                            <div className="flex gap-x-4 mb-4">
+                            <div className="flex flex-col sm:flex-row gap-4 mb-4">
                                 <div className="flex flex-col w-full">
                                     <label className="text-[14px] font-medium mb-2">
                                         Bundle Name
@@ -82,8 +82,8 @@ export default function CreateBundleModal({
                                 />
                             </div>
 
-                            <div className="flex gap-x-4 mb-4">
-                                <div className="flex flex-col w-full max-w-[50%]">
+                            <div className="flex flex-col sm:flex-row gap-4 mb-4">
+                                <div className="flex flex-col w-full sm:max-w-[50%]">
                                     <label className="text-[14px] font-medium mb-2">
                                         Image
                                     </label>

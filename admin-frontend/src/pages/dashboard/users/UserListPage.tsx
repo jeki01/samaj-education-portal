@@ -1,311 +1,168 @@
-import "./user-list.css";
-import {
-    Modal,
-    ModalContent,
-    ModalHeader,
-    ModalBody,
-    useDisclosure,
-} from "@heroui/react";
-import ColumnFrame from "../components/ColumnFrame";
-import useUsers, { type UserItem } from "./hooks/useUsers";
 import { formatDateToDDMMYYYY } from "@/helper/global.helper";
-import SpinnerIcon from "@/svg/SpinnerIcon";
+import Icon from "@/ui/admin/Icon";
+import PageHeader from "@/ui/admin/PageHeader";
+import { EmptyState, TableSkeleton } from "@/ui/admin/States";
+import { Modal, ModalBody, ModalContent, ModalHeader, useDisclosure } from "@heroui/react";
+import { useState } from "react";
+import { toast } from "react-toastify";
+import useUsers, { type ModeFilter, type UserItem } from "./hooks/useUsers";
+import "./user-list.css";
+
+const fullName = (u: UserItem) => [u.firstName, u.middleName, u.lastName].filter(Boolean).join(" ") || "—";
+const initials = (u: UserItem) => ((u.firstName?.[0] ?? "") + (u.lastName?.[0] ?? "")).toUpperCase() || "?";
+const place = (u: UserItem) => [u.village, u.city, u.state].filter(Boolean).join(", ") || "—";
+const catName = (c: UserItem["category"]) => (!c ? "—" : typeof c === "object" ? c.name || "—" : String(c));
 
 export default function UserListPage() {
     const { isOpen, onOpen, onOpenChange } = useDisclosure();
-
-    const {
-        users,
-        pagination,
-        loading,
-        search,
-        handleSearchChange,
-        goToPage,
-        selectedUser,
-        fetchUserDetail,
-        detailLoading,
-    } = useUsers();
-
-    function getFullName(u: typeof users[0]) {
-        return [u.firstName, u.middleName, u.lastName].filter(Boolean).join(" ") || "—";
-    }
-
-    function getInitials(u: typeof users[0]) {
-        const f = u.firstName?.[0] ?? "";
-        const l = u.lastName?.[0] ?? "";
-        return (f + l).toUpperCase() || "?";
-    }
-
-    function getLocation(u: typeof users[0]) {
-        return [u.city, u.state].filter(Boolean).join(", ") || "—";
-    }
-
-    function getCategoryName(cat: UserItem["category"]) {
-        if (!cat) return "—";
-        if (typeof cat === "object" && cat.name) return cat.name;
-        return String(cat);
-    }
+    const { users, pagination, loading, search, mode, handleSearchChange, changeMode, goToPage, selectedUser, fetchUserDetail, detailLoading, fetchAllForExport } = useUsers();
+    const [exporting, setExporting] = useState(false);
 
     const { page, totalPages, total, limit } = pagination;
     const startIdx = (page - 1) * limit;
-    const pagesArr = Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
-        const start = Math.max(1, page - 2);
-        return start + i;
-    }).filter(p => p <= totalPages);
+    const first = Math.max(1, Math.min(page - 2, totalPages - 4));
+    const pages = Array.from({ length: Math.min(5, totalPages) }, (_, i) => first + i);
+
+    async function exportExcel() {
+        setExporting(true);
+        try {
+            const [rows, XLSX] = await Promise.all([fetchAllForExport(), import("xlsx")]);
+            const data = rows.map((u, i) => ({
+                "#": i + 1, Name: fullName(u), Mobile: u.mobileNo || "", Email: u.email || "", Mode: u.examType || "",
+                Class: u.currentClass || "", Board: u.board || "", Medium: u.medium || "", School: u.schoolName || "",
+                Gender: u.gender || "", "Father's name": u.fatherName || "", WhatsApp: u.whatsappNo || "",
+                Village: u.village || "", City: u.city || "", State: u.state || "", Pincode: u.pincode || "",
+                "Mobile verified": u.isMobileVerified ? "Yes" : "No", "Email verified": u.isEmailVerified ? "Yes" : "No",
+                Joined: u.createdAt ? formatDateToDDMMYYYY(u.createdAt) : "",
+            }));
+            const ws = XLSX.utils.json_to_sheet(data);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "Users");
+            XLSX.writeFile(wb, `panchal-pragati-users-${new Date().toISOString().slice(0, 10)}.xlsx`);
+            toast.success(`Exported ${rows.length} users`);
+        } catch {
+            toast.error("Export failed. Please try again.");
+        } finally {
+            setExporting(false);
+        }
+    }
+
+    const modes: { id: ModeFilter; label: string }[] = [{ id: "", label: "All" }, { id: "exam", label: "Exam" }, { id: "skills", label: "Skills" }];
 
     return (
         <>
-            <div className="p-8">
-                {/* Header row with search */}
-                <div className="flex items-center justify-between mb-6 flex-wrap gap-4">
-                    <div>
-                        <h1 className="text-[20px] font-bold text-[#1e293b]">All Users</h1>
-                        <p className="text-[13px] text-[#64748b] mt-1">
-                            {total > 0 ? `${total} registered users` : "Loading…"}
-                        </p>
+            <PageHeader
+                title="Users"
+                sub={loading && !total ? "\u00a0" : `${total.toLocaleString("en-IN")} ${mode ? `${mode} ` : ""}user${total === 1 ? "" : "s"}${search ? ` matching “${search}”` : ""}`}
+                actions={<button type="button" className="ad-btn ad-btn-outline" onClick={exportExcel} disabled={exporting || total === 0}><Icon name="download" size={15} />{exporting ? "Exporting…" : "Export Excel"}</button>}
+            />
+
+            <div className="ad-card">
+                <div className="ad-toolbar">
+                    <label className="ad-search">
+                        <Icon name="search" size={16} />
+                        <input value={search} onChange={e => handleSearchChange(e.target.value)} placeholder="Search name, mobile, email, city…" aria-label="Search users" />
+                    </label>
+                    <div className="ad-seg" role="tablist" aria-label="Filter by mode">
+                        {modes.map(m => <button key={m.id || "all"} type="button" className={mode === m.id ? "on" : ""} onClick={() => changeMode(m.id)}>{m.label}</button>)}
                     </div>
-                    <input
-                        className="user-search-input"
-                        type="text"
-                        placeholder="Search name, email or mobile…"
-                        value={search}
-                        onChange={e => handleSearchChange(e.target.value)}
-                    />
                 </div>
 
-                {/* Table */}
-                <ColumnFrame
-                    title="Users List"
-                    col_type="start"
-                    isAddBtn={false}
-                    handleAddNew={() => {}}
-                    base="!w-full !max-w-full"
-                    headbar="rounded-tr-[12px]"
-                    bodyClass="h-auto"
-                >
-                    <ul>
-                        {/* Table head */}
-                        <li className="flex justify-between items-center px-4 h-[52px] bg-[#6633CC0D] font-semibold border-t border-b border-[#CFD1DD]">
-                            <span className="w-[46px] text-[12px] text-[#64748b] uppercase tracking-wide">#</span>
-                            <span className="w-[220px] text-[12px] text-[#64748b] uppercase tracking-wide">User</span>
-                            <span className="w-[130px] text-[12px] text-[#64748b] uppercase tracking-wide">Mobile</span>
-                            <span className="w-[120px] text-[12px] text-[#64748b] uppercase tracking-wide text-center">Student Type</span>
-                            <span className="w-[120px] text-[12px] text-[#64748b] uppercase tracking-wide text-center">Exam Type</span>
-                            <span className="w-[110px] text-[12px] text-[#64748b] uppercase tracking-wide text-center">Mobile Verified</span>
-                            <span className="w-[110px] text-[12px] text-[#64748b] uppercase tracking-wide text-center">Email Verified</span>
-                            <span className="w-[160px] text-[12px] text-[#64748b] uppercase tracking-wide">Location</span>
-                            <span className="w-[90px] text-[12px] text-[#64748b] uppercase tracking-wide text-center">Earning</span>
-                            <span className="w-[100px] text-[12px] text-[#64748b] uppercase tracking-wide text-center">Joined</span>
-                            <span className="w-[80px] text-[12px] text-[#64748b] uppercase tracking-wide text-center">Action</span>
-                        </li>
-
-                        {/* Table body */}
-                        <div className="user-list-body">
-                            {loading ? (
-                                <li className="flex items-center justify-center h-[200px]">
-                                    <SpinnerIcon />
-                                </li>
-                            ) : users.length === 0 ? (
-                                <li className="flex items-center justify-center h-[200px] text-[#64748b] text-[14px]">
-                                    No users found.
-                                </li>
-                            ) : (
-                                users.map((user, idx) => (
-                                    <li
-                                        key={user._id}
-                                        className="h-[60px] border-b border-[#CFD1DD] flex items-center justify-between px-4 hover:bg-[#6633CC0D]"
-                                    >
-                                        <div className="w-[46px] text-[14px] text-[#94a3b8]">
-                                            {startIdx + idx + 1}
-                                        </div>
-
-                                        <div className="w-[220px] flex items-center gap-x-3">
-                                            <div className="user-avatar">{getInitials(user)}</div>
-                                            <div className="min-w-0">
-                                                <div className="text-[14px] font-semibold truncate">{getFullName(user)}</div>
-                                                <div className="text-[12px] text-[#64748b] truncate">{user.email || "—"}</div>
+                {loading ? <TableSkeleton rows={8} /> : users.length === 0 ? (
+                    <EmptyState icon="users" title="No users found" sub={search ? "Try another search." : "New sign-ups will appear here."} />
+                ) : (
+                    <div className="ad-table-wrap">
+                        <table className="ad-table">
+                            <thead>
+                                <tr>
+                                    <th className="num">#</th>
+                                    <th>User</th>
+                                    <th>Mobile</th>
+                                    <th>Mode</th>
+                                    <th>Class</th>
+                                    <th>Place</th>
+                                    <th className="c">Verified</th>
+                                    <th>Joined</th>
+                                    <th className="r"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {users.map((u, idx) => (
+                                    <tr key={u._id}>
+                                        <td className="num">{startIdx + idx + 1}</td>
+                                        <td className="ad-td-main" data-label="User">
+                                            <div className="ul-user">
+                                                <span className="ul-avatar">{initials(u)}</span>
+                                                <div className="min-w-0">
+                                                    <div className="ad-cell-title ul-trunc">{fullName(u)}</div>
+                                                    <div className="ad-cell-sub ul-trunc">{u.email || "—"}</div>
+                                                </div>
                                             </div>
-                                        </div>
-
-                                        <div className="w-[130px] text-[14px]">{user.mobileNo || "—"}</div>
-
-                                        <div className="w-[120px] flex items-center justify-center">
-                                            <span className="user-badge-type">{user.studentType || "—"}</span>
-                                        </div>
-
-                                        <div className="w-[120px] flex items-center justify-center">
-                                            <span className="user-badge-type">{user.examType || "—"}</span>
-                                        </div>
-
-                                        <div className="w-[110px] flex items-center justify-center">
-                                            <span className={user.isMobileVerified ? "user-badge-yes" : "user-badge-no"}>
-                                                {user.isMobileVerified ? "✓ Yes" : "✗ No"}
+                                        </td>
+                                        <td data-label="Mobile">{u.mobileNo || "—"}</td>
+                                        <td data-label="Mode"><span className={`ad-badge ad-badge-plain ${u.examType === "skills" ? "ad-badge-green" : "ad-badge-violet"}`}>{u.examType === "skills" ? "Skills" : u.examType === "exam" ? "Exam" : (u.examType || "—")}</span></td>
+                                        <td data-label="Class" className="ul-nowrap">{u.currentClass ? <span>{u.currentClass}{u.board ? <span className="ad-cell-sub"> · {u.board}</span> : null}</span> : <span className="ul-muted">—</span>}</td>
+                                        <td data-label="Place" className="ad-hide-m"><span className="ul-trunc ul-place">{place(u)}</span></td>
+                                        <td className="c ad-hide-m" data-label="Verified">
+                                            <span className="ul-ver">
+                                                <span className={u.isMobileVerified ? "on" : ""} title={u.isMobileVerified ? "Mobile verified" : "Mobile not verified"}>Mobile</span>
+                                                <span className={u.isEmailVerified ? "on" : ""} title={u.isEmailVerified ? "Email verified" : "Email not verified"}>Email</span>
                                             </span>
-                                        </div>
-
-                                        <div className="w-[110px] flex items-center justify-center">
-                                            <span className={user.isEmailVerified ? "user-badge-yes" : "user-badge-no"}>
-                                                {user.isEmailVerified ? "✓ Yes" : "✗ No"}
-                                            </span>
-                                        </div>
-
-                                        <div className="w-[160px] text-[13px] text-[#64748b] truncate">
-                                            {getLocation(user)}
-                                        </div>
-
-                                        <div className="w-[90px] text-[14px] text-center font-medium">
-                                            ₹{(user.earning ?? 0).toLocaleString("en-IN")}
-                                        </div>
-
-                                        <div className="w-[100px] text-[12px] text-[#64748b] text-center">
-                                            {user.createdAt ? formatDateToDDMMYYYY(user.createdAt) : "—"}
-                                        </div>
-
-                                        <div className="w-[80px] flex items-center justify-center">
-                                            <button
-                                                className="text-[12px] font-semibold text-[#6633CC] border border-[#6633CC] px-3 py-1 rounded-full hover:bg-[#EDE9FE] transition-colors"
-                                                onClick={() => {
-                                                    fetchUserDetail(user._id);
-                                                    onOpen();
-                                                }}
-                                            >
-                                                View
-                                            </button>
-                                        </div>
-                                    </li>
-                                ))
-                            )}
-                        </div>
-                    </ul>
-
-                    {/* Pagination */}
-                    {!loading && total > 0 && (
-                        <div className="flex items-center justify-between px-4 py-3 border-t border-[#CFD1DD] flex-wrap gap-3">
-                            <span className="text-[13px] text-[#64748b]">
-                                Showing {startIdx + 1}–{Math.min(page * limit, total)} of {total} users
-                            </span>
-                            <div className="flex gap-2">
-                                <button
-                                    className="user-page-btn"
-                                    disabled={page <= 1}
-                                    onClick={() => goToPage(page - 1)}
-                                >
-                                    ←
-                                </button>
-                                {pagesArr.map(p => (
-                                    <button
-                                        key={p}
-                                        className={`user-page-btn ${p === page ? "active-page" : ""}`}
-                                        onClick={() => goToPage(p)}
-                                    >
-                                        {p}
-                                    </button>
+                                        </td>
+                                        <td data-label="Joined" className="ul-muted ul-nowrap ad-hide-m">{u.createdAt ? formatDateToDDMMYYYY(u.createdAt) : "—"}</td>
+                                        <td className="r ad-td-actions">
+                                            <button type="button" className="ad-btn ad-btn-ghost ad-btn-sm" onClick={() => { fetchUserDetail(u._id); onOpen(); }}><Icon name="eye" size={14} />View</button>
+                                        </td>
+                                    </tr>
                                 ))}
-                                <button
-                                    className="user-page-btn"
-                                    disabled={page >= totalPages}
-                                    onClick={() => goToPage(page + 1)}
-                                >
-                                    →
-                                </button>
-                            </div>
+                            </tbody>
+                        </table>
+                    </div>
+                )}
+
+                {!loading && total > 0 && (
+                    <div className="ad-pager">
+                        <span>Showing {startIdx + 1}–{Math.min(page * limit, total)} of {total.toLocaleString("en-IN")}</span>
+                        <div className="ad-pager-btns">
+                            <button type="button" disabled={page <= 1} onClick={() => goToPage(page - 1)} aria-label="Previous page">‹</button>
+                            {pages.map(p => <button type="button" key={p} className={p === page ? "on" : ""} onClick={() => goToPage(p)}>{p}</button>)}
+                            <button type="button" disabled={page >= totalPages} onClick={() => goToPage(page + 1)} aria-label="Next page">›</button>
                         </div>
-                    )}
-                </ColumnFrame>
+                    </div>
+                )}
             </div>
 
-            {/* User Detail Modal */}
-            <Modal isOpen={isOpen} onOpenChange={onOpenChange} disableAnimation={false} size="lg">
+            <Modal isOpen={isOpen} onOpenChange={onOpenChange} size="2xl" placement="center" scrollBehavior="inside" classNames={{ base: "m-3 rounded-2xl max-h-[90vh]" }}>
                 <ModalContent>
                     {() => (
                         <>
-                            <ModalHeader className="flex items-center gap-3 border-b border-[#CFD1DD] pb-4">
-                                {selectedUser && (
-                                    <div className="user-avatar text-[18px] w-[48px] h-[48px]">
-                                        {getInitials(selectedUser)}
-                                    </div>
-                                )}
-                                <div>
-                                    <div className="text-[17px] font-bold">
-                                        {selectedUser ? getFullName(selectedUser) : "Loading…"}
-                                    </div>
-                                    {selectedUser && (
-                                        <div className="text-[11px] text-[#94a3b8] font-normal font-mono mt-0.5">
-                                            {selectedUser._id}
-                                        </div>
-                                    )}
+                            <ModalHeader className="flex items-center gap-3 border-b border-[#ebe7f5]">
+                                <span className="ul-avatar ul-avatar-lg">{selectedUser ? initials(selectedUser) : "…"}</span>
+                                <div className="min-w-0">
+                                    <div className="text-[17px] font-extrabold truncate">{selectedUser ? fullName(selectedUser) : "Loading…"}</div>
+                                    {selectedUser && <div className="text-[12px] font-normal text-[#6b6889]">Joined {selectedUser.createdAt ? formatDateToDDMMYYYY(selectedUser.createdAt) : "—"} · {selectedUser.examType === "skills" ? "Skills mode" : "Exam mode"}</div>}
                                 </div>
                             </ModalHeader>
-
                             <ModalBody className="py-5">
                                 {detailLoading || !selectedUser ? (
-                                    <div className="flex items-center justify-center h-[160px]">
-                                        <SpinnerIcon />
-                                    </div>
+                                    <div className="flex flex-col gap-3">{[0, 1, 2, 3].map(i => <div key={i} className="ad-skel" style={{ height: 40 }} />)}</div>
                                 ) : (
-                                    <div className="grid grid-cols-2 gap-x-8 gap-y-5">
-                                        <div className="user-detail-row">
-                                            <span className="user-detail-key">Email</span>
-                                            <span className="user-detail-val">{selectedUser.email || "—"}</span>
-                                        </div>
-                                        <div className="user-detail-row">
-                                            <span className="user-detail-key">Mobile</span>
-                                            <span className="user-detail-val">{selectedUser.mobileNo || "—"}</span>
-                                        </div>
-                                        <div className="user-detail-row">
-                                            <span className="user-detail-key">Student Type</span>
-                                            <span className="user-detail-val">{selectedUser.studentType || "—"}</span>
-                                        </div>
-                                        <div className="user-detail-row">
-                                            <span className="user-detail-key">Exam Type</span>
-                                            <span className="user-detail-val">{selectedUser.examType || "—"}</span>
-                                        </div>
-                                        <div className="user-detail-row">
-                                            <span className="user-detail-key">Mobile Verified</span>
-                                            <span className={selectedUser.isMobileVerified ? "user-badge-yes" : "user-badge-no"}>
-                                                {selectedUser.isMobileVerified ? "✓ Yes" : "✗ No"}
-                                            </span>
-                                        </div>
-                                        <div className="user-detail-row">
-                                            <span className="user-detail-key">Email Verified</span>
-                                            <span className={selectedUser.isEmailVerified ? "user-badge-yes" : "user-badge-no"}>
-                                                {selectedUser.isEmailVerified ? "✓ Yes" : "✗ No"}
-                                            </span>
-                                        </div>
-                                        <div className="user-detail-row">
-                                            <span className="user-detail-key">Country</span>
-                                            <span className="user-detail-val">{selectedUser.country || "—"}</span>
-                                        </div>
-                                        <div className="user-detail-row">
-                                            <span className="user-detail-key">State</span>
-                                            <span className="user-detail-val">{selectedUser.state || "—"}</span>
-                                        </div>
-                                        <div className="user-detail-row">
-                                            <span className="user-detail-key">City</span>
-                                            <span className="user-detail-val">{selectedUser.city || "—"}</span>
-                                        </div>
-                                        <div className="user-detail-row">
-                                            <span className="user-detail-key">Pincode</span>
-                                            <span className="user-detail-val">{selectedUser.pincode || "—"}</span>
-                                        </div>
-                                        <div className="user-detail-row">
-                                            <span className="user-detail-key">Earning</span>
-                                            <span className="user-detail-val">₹{(selectedUser.earning ?? 0).toLocaleString("en-IN")}</span>
-                                        </div>
-                                        <div className="user-detail-row">
-                                            <span className="user-detail-key">Category</span>
-                                            <span className="user-detail-val">{getCategoryName(selectedUser.category)}</span>
-                                        </div>
-                                        <div className="user-detail-row">
-                                            <span className="user-detail-key">Welcome Shown</span>
-                                            <span className="user-detail-val">{selectedUser.showWelcomeMessage ? "Pending" : "Shown"}</span>
-                                        </div>
-                                        <div className="user-detail-row">
-                                            <span className="user-detail-key">Joined</span>
-                                            <span className="user-detail-val">
-                                                {selectedUser.createdAt ? formatDateToDDMMYYYY(selectedUser.createdAt) : "—"}
-                                            </span>
-                                        </div>
+                                    <div className="ul-detail">
+                                        <Section title="Contact" rows={[
+                                            ["Mobile", selectedUser.mobileNo], ["WhatsApp", selectedUser.whatsappNo], ["Email", selectedUser.email],
+                                            ["Mobile verified", selectedUser.isMobileVerified ? "Yes" : "No"], ["Email verified", selectedUser.isEmailVerified ? "Yes" : "No"],
+                                        ]} />
+                                        <Section title="Student" rows={[
+                                            ["Class", selectedUser.currentClass], ["Board", selectedUser.board], ["Medium", selectedUser.medium], ["Stream", selectedUser.stream],
+                                            ["School / College", selectedUser.schoolName], ["Subjects", (selectedUser.subjects || []).join(", ")], ["Career goal", selectedUser.careerGoal],
+                                            ["Category", catName(selectedUser.category)],
+                                        ]} />
+                                        <Section title="Personal" rows={[
+                                            ["Gender", selectedUser.gender], ["Date of birth", selectedUser.dateOfBirth], ["Father's name", selectedUser.fatherName],
+                                        ]} />
+                                        <Section title="Address" rows={[
+                                            ["Village / Town", selectedUser.village], ["City", selectedUser.city], ["State", selectedUser.state], ["Pincode", selectedUser.pincode],
+                                        ]} />
                                     </div>
                                 )}
                             </ModalBody>
@@ -314,5 +171,18 @@ export default function UserListPage() {
                 </ModalContent>
             </Modal>
         </>
+    );
+}
+
+function Section({ title, rows }: { title: string; rows: [string, string | undefined][] }) {
+    return (
+        <section className="ul-sec">
+            <h3>{title}</h3>
+            <dl>
+                {rows.map(([k, v]) => (
+                    <div key={k}><dt>{k}</dt><dd className={v ? "" : "empty"}>{v || "Not filled"}</dd></div>
+                ))}
+            </dl>
+        </section>
     );
 }

@@ -155,10 +155,10 @@ export default function UseCourseDetails() {
             // if (data?.studyNotes) {
             //     countObj["studyNotes"] = true;
             // }
-            // if (data?.videoLectures.length > 0) {
+            // if (data?.videoLectures?.length > 0) {
             //     countObj["videoLectures"] = true;
             // }
-            // if (data?.testSeries.length > 0) {
+            // if (data?.testSeries?.length > 0) {
             //     countObj["testSeries"] = true;
             // }
 

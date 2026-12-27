@@ -19,6 +19,7 @@ export default function UseSubjectType() {
     const [editIndex, setEditIndex] = useState<string | null>(null);
     const [deleteIndex, setDeleteIndex] = useState<string | null>(null);
     const [subjectListData, setSubjectListData] = useState<SubjectListDataI[]>([])
+    const [loading, setLoading] = useState(true);
 
     // formik
     const formik = useFormik({
@@ -27,6 +28,11 @@ export default function UseSubjectType() {
     })
 
     async function handleCreateSubject(val: CreateSubjectIniValI) {
+        if (!val.category || !val.subcategory || !val.name.trim()) {
+            toast.error("Please choose a category, a sub-category and enter the subject name.");
+            return;
+        }
+        val = { ...val, name: val.name.trim() };
         // create 
         if (editIndex === null) {
             try {
@@ -102,13 +108,22 @@ export default function UseSubjectType() {
     async function getSubjectList() {
         try {
             const resp = await handleGETSubjectAPI();
-            setSubjectListData(resp?.data?.data)
+            setSubjectListData(resp?.data?.data || [])
         } catch (error) {
             console.log(error);
             const err = error as ErrResp;
             toast.error(err?.response?.data?.message);
             checkAuthUserHelper(err)
+        } finally {
+            setLoading(false);
         }
+    }
+
+    function cancelForm() {
+        setisNewFeild(false);
+        setisEdit(false);
+        setEditIndex(null);
+        formik.resetForm();
     }
 
     useEffect(() => {
@@ -117,6 +132,8 @@ export default function UseSubjectType() {
 
 
     return {
+        loading,
+        cancelForm,
         isNewFeild,
         setisNewFeild,
         isEdit,

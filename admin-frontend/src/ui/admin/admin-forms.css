@@ -1,0 +1,186 @@
+/* Theme + mobile layer for the legacy create/edit (stepper) pages of courses,
+   competitions and skill courses. Scoped to .ad-main so it beats the old
+   single-class rules without touching their markup. */
+
+.ad-main .create-course-base {
+  background: #fff;
+  border: 1px solid var(--ad-line, #ebe8f3);
+  border-radius: 18px;
+  box-shadow: 0 1px 2px rgba(23, 16, 51, .04);
+  padding: 8px 24px 28px;
+  min-height: 0;
+}
+.ad-main .create-course-head {
+  padding: 14px 0;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--ad-line, #ebe8f3);
+  gap: 12px;
+}
+.ad-main .create-course-head .ml-4 { margin-left: 0; }
+.ad-main .create-course-title { font-size: 18px; font-weight: 700; color: #1d1535; }
+.ad-main .create-course-head button {
+  display: inline-grid; place-items: center;
+  width: 38px; height: 38px; border-radius: 10px;
+  transition: background .15s;
+}
+.ad-main .create-course-head button:hover { background: #f3effc; }
+.ad-main .create-course-cancel-btn svg { width: 22px; height: 22px; }
+
+/* Labels and plain inputs */
+.ad-main .create-course-form label,
+.ad-main .create-course-image-label { font-size: 14px; font-weight: 600; color: #3b3355; margin-bottom: 8px; }
+.ad-main .create-course-form input[type="text"],
+.ad-main .create-course-form input[type="number"]:not(.create-course-validity-count),
+.ad-main .create-course-base textarea {
+  border: 1px solid #e2deec; border-radius: 12px; height: 46px; background: #fff;
+  transition: border-color .15s, box-shadow .15s;
+}
+.ad-main .create-course-base textarea { height: auto; }
+.ad-main .create-course-form input[type="text"]:focus,
+.ad-main .create-course-base textarea:focus {
+  outline: none; border-color: #7c3aed; box-shadow: 0 0 0 3px rgba(124, 58, 237, .14);
+}
+.ad-main .complete-profile__input__field { border-radius: 12px !important; min-height: 46px; height: 46px; }
+.ad-main .complete-profile-field-row { gap: 16px 24px; }
+
+/* Rich-text editor frame */
+.ad-main .create-course-form .ck-editor,
+.ad-main .create-course-form .tiptap,
+.ad-main .create-course-form .ProseMirror { border-radius: 12px; }
+
+/* Upload boxes */
+.ad-main .create-course-image-uploader {
+  height: 180px;
+  border: 1.5px dashed #c9b8f2;
+  background: linear-gradient(180deg, #faf7ff, #f4effe);
+  border-radius: 14px;
+  transition: border-color .15s, background .15s;
+}
+.ad-main .create-course-image-uploader:hover { border-color: #7c3aed; background: #f1eaff; }
+.ad-main .create-course-image-input-label { color: #5b5375; font-size: 14px; text-align: center; word-break: break-all; padding: 0 12px; }
+.ad-main .create-course-image-input-btn {
+  background: linear-gradient(90deg, #6d28d9, #9333ea); border-radius: 10px;
+  height: 38px; padding: 8px 18px; font-size: 14px; font-weight: 600;
+}
+
+/* Validity / price steppers */
+.ad-main .create-course-count-base { flex-wrap: wrap; gap: 16px 32px; margin: 28px 0 20px; }
+.ad-main .create-course-validity-base,
+.ad-main .create-course-price-base { padding: 0; gap: 10px; flex-wrap: wrap; }
+.ad-main .create-course-validity-text { font-size: 14px; font-weight: 600; color: #3b3355; }
+.ad-main .create-course-validity-base button,
+.ad-main .create-course-price-base button,
+.ad-main .max-marks button,
+.ad-main .neg-marks button {
+  width: 32px; height: 32px; border-radius: 10px; padding: 0;
+  background: #f1eaff; color: #6d28d9; font-size: 18px; line-height: 1;
+  transition: background .15s;
+}
+.ad-main .create-course-validity-base button:hover,
+.ad-main .create-course-price-base button:hover,
+.ad-main .max-marks button:hover,
+.ad-main .neg-marks button:hover { background: #e4d6ff; }
+.ad-main .create-course-validity-input,
+.ad-main .count-box,
+.ad-main .test-time-input,
+.ad-main .max-marks .neg-mark-input,
+.ad-main .neg-marks .neg-mark-input {
+  box-shadow: none; border: 1px solid #e2deec; border-radius: 12px; background: #fff;
+}
+.ad-main .create-course-validity-input { height: 44px; padding-right: 14px; }
+.ad-main .create-course-validity-count { outline: none; background: transparent; }
+.ad-main .create-course-validity-day { font-size: 13px; color: #6b6485; font-weight: 600; }
+
+.ad-main .course-expiry-date { flex-wrap: wrap; gap: 10px; justify-content: center; }
+.ad-main .course-expiry-date .mr-4 { margin-right: 0; }
+.ad-main .course-expiry-date [data-slot="input-wrapper"] { box-shadow: none !important; border: 1px solid #e2deec; border-radius: 12px; height: 44px; }
+
+/* Course type (syllabus / subject / topic) as a segmented control */
+.ad-main .step-course-type-base { flex-wrap: wrap; gap: 10px; margin: 24px auto; }
+.ad-main .step-course-type-btn {
+  flex: 1 1 0; min-width: 140px; height: 42px; border-radius: 12px;
+  border: 1px solid #ddd3f5; color: #5b21b6; background: #fff; font-weight: 600; font-size: 14px;
+  transition: background .15s, border-color .15s;
+}
+.ad-main .step-course-type-btn:hover { background: #f7f3ff; }
+.ad-main .step-course-type-btn.active { background: linear-gradient(90deg, #6d28d9, #9333ea); border-color: transparent; color: #fff; box-shadow: 0 6px 16px rgba(109, 40, 217, .25); }
+
+/* Primary / secondary action buttons that use tailwind utilities */
+.ad-main .create-course-base button[type="submit"],
+.ad-main .create-course-base button.text-primary.border-2 { border-radius: 12px; height: 48px; font-size: 16px; font-weight: 600; }
+.ad-main .create-course-base button[type="submit"] { box-shadow: 0 8px 20px rgba(109, 40, 217, .25); }
+
+/* Stepper header */
+.ad-main .stepper-title { font-size: 22px; font-weight: 700; color: #1d1535; margin-bottom: 1.5rem; }
+.ad-main .stepper-title span { color: #7c3aed; }
+.ad-main .stepper-indicator::before { height: 3px; background: #e4d6ff; top: 13px; }
+.ad-main .stepper-indicator-count { border-color: #c4b1f5; }
+.ad-main .stepper-indicator-count.current-step { background: #7c3aed; border-color: #7c3aed; box-shadow: 0 0 0 4px #ede4ff; }
+.ad-main .stepper-indicator-count.completed { border-color: #7c3aed; }
+.ad-main .stepper-indicator-name { font-size: 14px; font-weight: 600; color: #4a4263; text-align: center; }
+.ad-main .stepper-body { max-width: 980px; }
+
+/* Course content preview */
+.ad-main .save-percentage-btn { background: linear-gradient(90deg, #6d28d9, #9333ea); border-radius: 10px; font-weight: 600; }
+.ad-main .count-box input:disabled { background: transparent; }
+.ad-main .sample-file-download-btn { border-radius: 10px; height: 34px; padding: 0 14px; font-size: 13px; font-weight: 600; }
+
+/* Video / test lists inside steps */
+.ad-main .video-course-list-body,
+.ad-main .test-course-list-body { border-radius: 12px; }
+
+@media (max-width: 767px) {
+  .ad-main .create-course-base { padding: 4px 14px 20px; border-radius: 16px; }
+  .ad-main .create-course-head { padding: 10px 0; margin-bottom: 14px; }
+  .ad-main .create-course-title { font-size: 16px; }
+
+  /* stack two-column field rows */
+  .ad-main .complete-profile-field-row { flex-wrap: wrap !important; }
+  .ad-main .complete-profile-field-row > * { flex: 1 1 100%; }
+
+  .ad-main .create-course-count-base { flex-direction: column; align-items: stretch; }
+  .ad-main .create-course-validity-base,
+  .ad-main .create-course-price-base { justify-content: space-between; }
+  .ad-main .create-course-validity-text { flex: 1 1 100%; }
+  .ad-main .create-course-validity-input { flex: 1; justify-content: space-between; }
+  .ad-main .create-course-validity-count { width: 100% !important; min-width: 0 !important; }
+
+  .ad-main .course-expiry-date { max-width: 100%; justify-content: flex-start; }
+  .ad-main .course-expiry-date > * { flex: 1 1 100%; }
+
+  .ad-main .step-course-type-base { width: 100% !important; }
+  .ad-main .step-course-type-btn { min-width: 0; font-size: 13px; padding: 0 6px; }
+  .ad-main .create-course-form .w-\[70\%\] { width: 100%; }
+
+  .ad-main .stepper-body { max-width: 100%; }
+  .ad-main .stepper-title { font-size: 18px; }
+  .ad-main .stepper-indicator-name { font-size: 11px; }
+  .ad-main .stepper-indicator-count { margin-bottom: .5rem; }
+
+  /* course content rows */
+  .ad-main .step-checkbox { min-width: 0; width: 100%; flex-wrap: wrap; gap: 10px; }
+  .ad-main .step-checkbox .min-w-\[120px\],
+  .ad-main .step-checkbox .min-w-\[130px\] { min-width: 0; }
+  .ad-main .create-course-base .gap-x-6.my-8,
+  .ad-main .create-course-base .gap-x-6.mb-8 { flex-direction: column; align-items: stretch; gap: 14px; }
+
+  .ad-main .marking-section,
+  .ad-main .marking-section-comp { max-width: 100%; flex-direction: column; align-items: stretch; }
+  .ad-main .max-marks, .ad-main .neg-marks { flex-wrap: wrap; }
+
+  /* action buttons side by side, full width */
+  .ad-main .create-course-base .flex.justify-center.gap-x-4 { gap: 10px; }
+  .ad-main .create-course-base button[type="submit"],
+  .ad-main .create-course-base button.text-primary.border-2 { font-size: 15px; height: 46px; }
+}
+
+/* Competition create form: date/time rows */
+.ad-main .create-course-count-base-comp { margin: 24px 0 16px; flex-wrap: wrap; gap: 16px; }
+.ad-main .course-expiry-date-comp { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 0; }
+.ad-main .create-course-base [data-slot="input-wrapper"] { box-shadow: none !important; border: 1px solid #e2deec; border-radius: 12px !important; }
+.ad-main .marking-row .marking-para input { border-radius: 12px; }
+@media (max-width: 767px) {
+  .ad-main .course-expiry-date-comp { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .ad-main .course-expiry-date-comp .mx-4, .ad-main .course-expiry-date-comp .mr-4 { margin: 6px 0 0; }
+  .ad-main .create-course-count-base-comp .create-course-price-base { width: 100%; }
+}

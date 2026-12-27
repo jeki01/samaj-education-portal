@@ -1,7 +1,7 @@
 import { Select, SelectItem } from "@heroui/react";
 import type { InputSelectIProps } from "./select-input.types";
 
-export default function InputSelect({ items, placeholder, className, setFieldValue, defaultSelectedKey, id, error, base, trigger, onBlur, isError, levelName }: InputSelectIProps) {
+export default function InputSelect({ items, placeholder, className, setFieldValue, defaultSelectedKey, id, error, base, trigger, onBlur, isError, levelName, compact }: InputSelectIProps & { compact?: boolean }) {
 
     return (
         <div className={className}>
@@ -11,7 +11,7 @@ export default function InputSelect({ items, placeholder, className, setFieldVal
             }
             <Select
                 className={"max-w-xs"}
-                classNames={{ trigger: `h-[54px] ${trigger ? trigger : ""} bg-white rounded-2xl shadow-none border border-[#EAEAEF] !bg-white hover:!bg-white focus:!bg-white`, base: base ? base : "" }}
+                classNames={{ trigger: `${compact ? "!h-10 !min-h-10 rounded-xl border-[#ebe7f5]" : "h-[54px] rounded-2xl border-[#EAEAEF]"} ${trigger ? trigger : ""} bg-white shadow-none border !bg-white hover:!bg-white focus:!bg-white`, base: base ? base : "", value: compact ? "text-[13.5px]" : "" }}
                 aria-label={placeholder}
                 placeholder={placeholder}
                 id={id}

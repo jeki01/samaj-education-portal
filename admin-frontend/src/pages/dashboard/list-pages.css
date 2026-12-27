@@ -1,0 +1,20 @@
+/* shared bits for admin list pages */
+.gcl-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media (min-width: 900px) { .gcl-filters { grid-template-columns: repeat(4, minmax(0, 1fr)) auto; } }
+.gcl-filter-btns { display: flex; gap: 8px; grid-column: 1 / -1; }
+@media (min-width: 900px) { .gcl-filter-btns { grid-column: auto; } }
+.gcl-filter-btns .ad-btn { flex: 1; }
+.gcl-course { display: flex; align-items: center; gap: 12px; min-width: 220px; }
+.gcl-thumb { width: 64px; height: 40px; flex-shrink: 0; border-radius: 8px; object-fit: cover; background: #f3efff; }
+.gcl-thumb-ph { display: grid; place-items: center; color: #8b5cf6; }
+.gcl-count { display: inline-grid; place-items: center; min-width: 28px; height: 24px; padding: 0 8px; border-radius: 999px; font-size: 12px; font-weight: 800; color: #6d28d9; background: #ede9fe; }
+.gcl-status { cursor: pointer; border: 0; }
+.gcl-status:hover { filter: brightness(.96); }
+.gcl-status:disabled { opacity: .6; }
+.gcl-date { font-weight: 700; }
+.gcl-pill-btn { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800; }
+.gcl-pill-btn.live { color: #15803d; background: #dcfce7; }
+.gcl-pill-btn.paused { color: #6d28d9; background: #ede9fe; }
+.gcl-pill-btn:hover { filter: brightness(.96); }
+@media (max-width: 767px) { .gcl-course { min-width: 0; } }
+.st-field label, .st-label { display: block; font-size: 13px !important; font-weight: 700 !important; color: var(--ad-text); margin-bottom: 6px !important; }

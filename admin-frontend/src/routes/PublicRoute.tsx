@@ -5,5 +5,5 @@ import LogoLoader from "@/ui/LogoLoader";
 export default function PublicRoute() {
     const { isAuthenticated, loading } = useAuth();
     if (loading) return <LogoLoader />;
-    return !isAuthenticated ? <Outlet /> : <Navigate to={"/course"} replace />
+    return !isAuthenticated ? <Outlet /> : <Navigate to={"/dashboard"} replace />
 }

@@ -1,244 +1,88 @@
-import DangerCheckedIcon from "@/svg/DangerCheckedIcon";
-import DeleteIcon from "@/svg/DeleteIcon";
-import EditPrimaryIcon from "@/svg/EditPrimaryIcon";
-import SuccessCheckedIcon from "@/svg/SuccessCheckedIcon";
-import {
-  Button,
-  Modal,
-  ModalBody,
-  ModalContent,
-  ModalFooter,
-  ModalHeader,
-  useDisclosure,
-} from "@heroui/react";
-// import { useEffect, useState } from "react";
+import { mediaUrl } from "@/helper/global.helper";
+import ConfirmModal from "@/ui/admin/ConfirmModal";
+import Icon from "@/ui/admin/Icon";
+import PageHeader from "@/ui/admin/PageHeader";
+import { EmptyState, TableSkeleton } from "@/ui/admin/States";
+import { useDisclosure } from "@heroui/react";
+import { useMemo, useState } from "react";
 import { useNavigate } from "react-router";
-import ColumnFrame from "../../components/ColumnFrame";
-// import UseCreateCourse from "../hooks/useCreateCourse";
+import "../../list-pages.css";
 import useGovList from "../hooks/useGovList";
-import "./gov-course-list.css";
 
 export default function SkillCourseList() {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const navigate = useNavigate();
-  // const [AllActiveStatus, setAllActiveStatus] = useState(false);
+  const [q, setQ] = useState("");
+  const { GovListData, loading, deleteGovItem, setdeleteId } = useGovList();
 
-  const { GovListData, deleteGovItem, setdeleteId,
-    // createCourseForm
-  } = useGovList();
+  const rows = useMemo(() => {
+    const s = q.trim().toLowerCase();
+    const list = GovListData || [];
+    return s ? list.filter(c => (c?.SkillName || "").toLowerCase().includes(s)) : list;
+  }, [GovListData, q]);
 
-  // Add New Feild
-  function handleAddNewField() {
-    navigate("/skill-course/create-course?type=create")
-  }
+  const newBtn = <button type="button" className="ad-btn ad-btn-primary" onClick={() => navigate("/skill-course/create-course?type=create")}><Icon name="plus" size={16} />New skill course</button>;
 
-  // ===============================
-  // const {
-  //   // CategoryList,
-  //   // SubCategoryList,
-  //   handleStateList,
-  //   // SubjectList,
-  //   getSubjectList
-  // } = UseCreateCourse();
-  // for get subcat
-  // useEffect(() => {
-  //   if (createCourseForm.values.category) {
-  //     handleStateList(createCourseForm.values.category)
-  //     // setAllActiveStatus(false);
-  //   }
-  // }, [createCourseForm.values.category])
-
-  // for get subsubcat
-  // useEffect(() => {
-  //   if (createCourseForm.values.subcategory) {
-  //     getSubjectList(createCourseForm.values.category, createCourseForm.values.subcategory)
-  //   }
-  // }, [createCourseForm.values.subcategory, createCourseForm.values.category])
   return (
     <>
-      <div className="create-course-base p-8">
-        {/* Head */}
-        {/* <div className="course-list-page-head">
-          <button className={`course-filter-btn ${AllActiveStatus ? "selected" : ""}`} onClick={() => {
-            getGovList();
-            setAllActiveStatus(a => !a);
-            createCourseForm.setFieldValue("category", "");
-            createCourseForm.setFieldValue("subcategory", "");
-            createCourseForm.setFieldValue("subsubcategory", "");
-            createCourseForm.setFieldValue("categoryType", "");
-          }}>All</button>
-          <InputSelect
-            base="w-full !max-w-full"
-            trigger="complete-profile__input__field"
-            items={CategoryList}
-            placeholder={"Category"}
-            id={"category"}
-            setFieldValue={createCourseForm.setFieldValue}
-            className="w-full"
-            error={createCourseForm.errors.category}
-            isError={!!(createCourseForm.touched.category && createCourseForm.errors.category)}
-            onBlur={createCourseForm.handleBlur}
-            defaultSelectedKey={createCourseForm.values.category}
-          // levelName="Category"
-          />
-          <InputSelect
-            base="w-full !max-w-full"
-            trigger="complete-profile__input__field"
-            items={SubCategoryList}
-            placeholder={"Sub Category"}
-            id="subcategory"
-            setFieldValue={createCourseForm.setFieldValue}
-            className="w-full"
-            error={createCourseForm.errors.subcategory}
-            isError={!!(createCourseForm.touched.subcategory && createCourseForm.errors.subcategory)}
-            onBlur={createCourseForm.handleBlur}
-            defaultSelectedKey={createCourseForm.values.subcategory}
-          // levelName="Sub Category"
-          />
-          <InputSelect
-            base="w-full !max-w-full"
-            trigger="complete-profile__input__field"
-            items={SubjectList}
-            placeholder={"Subject"}
-            id="subsubcategory"
-            setFieldValue={createCourseForm.setFieldValue}
-            className="w-full"
-            error={createCourseForm.errors.subsubcategory}
-            isError={!!(createCourseForm.touched.subsubcategory && createCourseForm.errors.subsubcategory)}
-            onBlur={createCourseForm.handleBlur}
-            defaultSelectedKey={createCourseForm.values.subsubcategory}
-          />
-          <InputSelect
-            base="w-full !max-w-full"
-            trigger="complete-profile__input__field"
-            items={categoryTypeList}
-            placeholder={"Category Type"}
-            id="categoryType"
-            setFieldValue={createCourseForm.setFieldValue}
-            className="w-full"
-            error={createCourseForm.errors.categoryType}
-            isError={!!(createCourseForm.touched.categoryType && createCourseForm.errors.categoryType)}
-            onBlur={createCourseForm.handleBlur}
-            defaultSelectedKey={createCourseForm.values.categoryType}
-          />
-          <button onClick={createCourseForm.submitForm} className="course-filter-btn active">Show Data</button>
-        </div> */}
-        {/* Course List */}
-
-        <ColumnFrame
-          title="Courses List"
-          col_type="start"
-          handleAddNew={handleAddNewField}
-          base="!w-full !max-w-full gov--course--base"
-          headbar="rounded-tr-[12px]"
-          bodyClass=" h-auto gov--course--table-body"
-        >
-          <ul>
-            {/* <thead> */}
-            <li className="flex justify-between items-center px-4 h-[60px] bg-[#6633CC0D] font-semibold  border-t border-b border=[#CFD1DD]">
-              <span className="w-[50px] course--list--head">S.No.</span>
-              <span className="w-[150px] flex items-center justify-start course--list--head">Name </span>
-              <span className="w-[150px] flex items-center justify-center course--list--head">E-Book </span>
-              <span className="w-[150px] flex items-center justify-center course--list--head">Lectures  </span>
-              <span className="w-[150px] flex items-center justify-center course--list--head">Assessments </span>
-              <span className="w-[150px] flex items-center justify-center course--list--head">Action</span>
-            </li>
-            <div className="gov-course-list-body">
-              {
-                GovListData.length > 0 &&
-                GovListData.map((item, idx) => {
-                  return <li key={idx} className={`h-[60px] border-b border-[#CFD1DD] border-t-0 flex items-center justify-between px-4 hover:bg-[#6633CC0D] ${Number(1) === 1 ? "bg-[#6633CC0D]" : ""}`}>
-                    <div className="flex-1 xl:text-[16px] text-[14px] max-w-[50px] gov--course--list--item---cell">{idx + 1}</div>
-                    <div className="flex-1 xl:text-[16px] text-[14px] w-[150px] truncate flex items-center justify-start gov--course--list--item---cell" title={item?.SkillName || "-"} style={{ display: "unset" }}>{item?.SkillName || "-"}</div>
-                    <div className="flex-1 xl:text-[16px] text-[14px] w-[150px] flex items-center justify-center gov--course--list--item---cell">
-                      {
-                        item?.ebook
-                          // && item?.ebook.length > 0
-                          ?
-                          <SuccessCheckedIcon />
-                          :
-                          <DangerCheckedIcon />
-                      }
-                    </div>
-                    <div className="flex-1 xl:text-[16px] text-[14px] w-[150px] flex items-center justify-center">
-                      {
-                        item?.lectures && item?.lectures.length > 0 ?
-                          <SuccessCheckedIcon />
-                          :
-                          <DangerCheckedIcon />
-                      }
-                    </div>
-                    <div className="flex-1 xl:text-[16px] text-[14px] w-[150px] flex items-center justify-center">
-                      {
-                        item?.assessment && item?.assessment.length > 0 ?
-                          <SuccessCheckedIcon />
-                          :
-                          <DangerCheckedIcon />
-                      }
-                    </div>
-                    <div className="gap-x-4 w-[150px] flex items-center justify-center">
-                      <button onClick={() => {
-                        navigate(`/skill-course/${item?._id}`)
-                      }}>
-                        <EditPrimaryIcon />
-                      </button>
-                      <button onClick={() => {
-                        setdeleteId(item?._id)
-                        onOpen()
-                      }}>
-                        <DeleteIcon />
-                      </button>
-                    </div>
-                  </li>
-                })
-              }
-            </div>
-          </ul>
-        </ColumnFrame>
-
-        <Modal isOpen={isOpen} onOpenChange={onOpenChange} disableAnimation={true}>
-          <ModalContent>
-            {(onClose) => (
-              <>
-                <ModalHeader className="flex flex-col gap-1">Are you sure?</ModalHeader>
-                <ModalBody>
-                  <p>
-                    Delete this Course
-                  </p>
-                </ModalBody>
-                <ModalFooter>
-                  <Button color="danger" variant="light" onPress={onClose}>
-                    Close
-                  </Button>
-                  <Button color="primary" onPress={() => {
-                    // handleDeleteLocation(itemId, type)
-                    deleteGovItem()
-                    onClose()
-                    // setitemId("")
-                  }}>
-                    Delete
-                  </Button>
-                </ModalFooter>
-              </>
-            )}
-          </ModalContent>
-        </Modal>
+      <PageHeader title="Skill courses" sub="Trade courses with an e-book, video lectures and a final assessment." actions={newBtn} />
+      <div className="ad-card">
+        <div className="ad-toolbar">
+          <label className="ad-search">
+            <Icon name="search" size={16} />
+            <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search skill course…" aria-label="Search skill courses" />
+          </label>
+        </div>
+        {loading ? <TableSkeleton /> : rows.length === 0 ? (
+          <EmptyState icon="tool" title={q ? "No course matches" : "No skill courses yet"} sub={q ? "Try another search." : "Add a trade course like Welding or Tailoring."} action={!q && newBtn} />
+        ) : (
+          <div className="ad-table-wrap">
+            <table className="ad-table">
+              <thead>
+                <tr>
+                  <th className="num">#</th>
+                  <th>Course</th>
+                  <th className="c">E-Book</th>
+                  <th className="c">Lectures</th>
+                  <th className="c">Questions</th>
+                  <th>Ready?</th>
+                  <th className="r">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((item, idx) => {
+                  const lec = item?.lectures?.length || 0;
+                  const qs = item?.assessment?.length || 0;
+                  const ready = Boolean(item?.ebook) && lec > 0 && qs > 0;
+                  return (
+                    <tr key={item?._id || idx}>
+                      <td className="num">{idx + 1}</td>
+                      <td className="ad-td-main" data-label="Course">
+                        <div className="gcl-course">
+                          {item?.SkillcourseImages ? <img src={mediaUrl(item.SkillcourseImages)} alt="" className="gcl-thumb" loading="lazy" onError={(e) => { e.currentTarget.style.visibility = "hidden"; }} /> : <span className="gcl-thumb gcl-thumb-ph"><Icon name="tool" size={16} /></span>}
+                          <div className="ad-cell-title">{item?.SkillName || "Untitled course"}</div>
+                        </div>
+                      </td>
+                      <td className="c" data-label="E-Book">{item?.ebook ? <span className="ad-dot-yes"><Icon name="check" size={13} /></span> : <span className="ad-dot-no"><Icon name="x" size={12} /></span>}</td>
+                      <td className="c" data-label="Lectures">{lec ? <span className="gcl-count">{lec}</span> : <span className="ad-dot-no"><Icon name="x" size={12} /></span>}</td>
+                      <td className="c" data-label="Questions">{qs ? <span className="gcl-count">{qs}</span> : <span className="ad-dot-no"><Icon name="x" size={12} /></span>}</td>
+                      <td data-label="Ready?">{ready ? <span className="ad-badge ad-badge-green">Complete</span> : <span className="ad-badge ad-badge-amber">Incomplete</span>}</td>
+                      <td className="r ad-td-actions">
+                        <div className="ad-actions">
+                          <button type="button" className="ad-icon-btn" title="Edit" onClick={() => navigate(`/skill-course/${item?._id}`)}><Icon name="edit" size={17} /></button>
+                          <button type="button" className="ad-icon-btn danger" title="Delete" onClick={() => { setdeleteId(item?._id); onOpen(); }}><Icon name="trash" size={17} /></button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
+      <ConfirmModal isOpen={isOpen} onOpenChange={onOpenChange} title="Delete this skill course?"
+        message="It will be removed from every bundle it is part of. Students lose access to its lectures and certificate." onConfirm={deleteGovItem} onClose={() => setdeleteId("")} />
     </>
-  )
+  );
 }
-
-// const categoryTypeList = [
-//   {
-//     label: "Syllabus",
-//     id: "Syllabus"
-//   },
-//   {
-//     label: "Subject",
-//     id: "Subject"
-//   },
-//   {
-//     label: "Topic",
-//     id: "Topic"
-//   }
-// ]

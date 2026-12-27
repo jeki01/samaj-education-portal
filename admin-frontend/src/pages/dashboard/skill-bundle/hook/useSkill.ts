@@ -18,6 +18,7 @@ const initialValues: BundleFormI = {
 
 export default function useSkill() {
     const [skillBundleList, setSkillBundleList] = useState<BundleListI[]>([]);
+    const [loading, setLoading] = useState(true);
     const [courseList, setCourseList] = useState<{ key: string, label: string }[]>([]);
     const { isOpen: isOpenC, onOpen: onOpenC, onOpenChange: onOpenChangeC, onClose: onCloseC } = useDisclosure();
 
@@ -29,6 +30,8 @@ export default function useSkill() {
             const err = error as ErrResp;
             toast.error(err?.response?.data?.message);
             checkAuthUserHelper(err)
+        } finally {
+            setLoading(false);
         }
     }, []);
 
@@ -115,6 +118,7 @@ export default function useSkill() {
 
     return {
         skillBundleList,
+        loading,
         formik,
         courseList,
         isOpenC,
@@ -129,6 +133,8 @@ export default function useSkill() {
 export interface BundleListI {
     _id: string;
     BundleName: string;
+    BundleImages?: string;
+    tagline?: string;
     price: string;
     SkillCourseId: [];
     TimeInHours: string;

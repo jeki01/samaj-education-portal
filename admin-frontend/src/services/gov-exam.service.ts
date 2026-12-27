@@ -85,3 +85,6 @@ export const handlePublishedCompetition = (id: string) => {
 export const getParsedMCQ_fromFile_API = (data: FormData) => {
     return axiosInstance.post(`/v1/upload-pdf`, data, { headers: { "Content-Type": "multipart/form-data" } });
 }
+export const handleSetCourseStatus = (id: string, status: "Active" | "Inactive") => {
+    return axiosInstance.put(`/v1/CourseStatus/` + id, { status })
+}

@@ -36,7 +36,8 @@ export default function CompetitionReportPage() {
             ["Rank", "Name", "Email", "Mobile", "Score", "Max Marks", "Correct", "Wrong", "Skipped", "Percentage", "Time(s)"],
             ...data.leaderboard.map(r => [r.rank, r.name, r.email, r.mobile, r.totalScore, r.maximumMark, r.correct, r.wrong, r.skipped, r.percentage + "%", r.timeTaken])
         ];
-        const csv = rows.map(r => r.join(",")).join("\n");
+        const cell = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+        const csv = "\ufeff" + rows.map(r => r.map(cell).join(",")).join("\n");
         const blob = new Blob([csv], { type: "text/csv" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
@@ -47,7 +48,7 @@ export default function CompetitionReportPage() {
     }
 
     if (loading) return <div style={{ padding: 40, textAlign: "center", color: "#6633CC" }}>Loading report...</div>;
-    if (!data) return <div style={{ padding: 40 }}>No data found.</div>;
+    if (!data?.stats) return <div style={{ padding: 40 }}>No data found.</div>;
 
     const statCards = [
         { label: "कुल Enrolled", value: data.stats.enrolled, color: "#6633CC", bg: "#f3eeff" },

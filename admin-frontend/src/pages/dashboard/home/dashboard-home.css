@@ -1,0 +1,52 @@
+.dh { display: flex; flex-direction: column; gap: 16px; }
+.dh-error { padding: 12px 16px; border-radius: 12px; background: #fef2f2; color: #b91c1c; font-size: 13.5px; font-weight: 600; }
+.dh-error button { text-decoration: underline; margin-left: 6px; }
+.dh-muted { font-size: 12.5px; color: var(--ad-muted); }
+.dh-link { font-size: 13px; font-weight: 700; color: var(--ad-primary); }
+
+.dh-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 1100px) { .dh-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } }
+.dh-kpi { position: relative; padding: 16px; display: flex; flex-direction: column; gap: 2px; overflow: hidden; transition: transform .15s, box-shadow .15s; }
+.dh-kpi:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(30, 27, 58, .08); }
+.dh-kpi-icon { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 10px; }
+.dh-kpi-label { font-size: 12.5px; font-weight: 700; color: var(--ad-muted); }
+.dh-kpi-value { font-size: 28px; line-height: 1.15; font-weight: 900; color: var(--ad-text); letter-spacing: -.01em; }
+.dh-kpi-sub { font-size: 12px; color: var(--ad-muted); }
+.tone-violet .dh-kpi-icon { color: #6d28d9; background: #ede9fe; }
+.tone-blue .dh-kpi-icon { color: #1d4ed8; background: #dbeafe; }
+.tone-amber .dh-kpi-icon { color: #b45309; background: #fef3c7; }
+.tone-teal .dh-kpi-icon { color: #0f766e; background: #ccfbf1; }
+@media (max-width: 480px) { .dh-kpi { padding: 14px; } .dh-kpi-value { font-size: 24px; } .dh-kpi-sub { font-size: 11px; } }
+
+.dh-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 1100px) { .dh-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); } }
+
+.dh-split { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; font-weight: 700; color: var(--ad-muted); }
+.dh-split i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+.dot-violet { background: #8b5cf6; } .dot-teal { background: #14b8a6; }
+
+.dh-bars { height: 200px; display: grid; grid-template-columns: repeat(14, 1fr); gap: 6px; align-items: end; }
+.dh-bar { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; min-width: 0; }
+.dh-bar i { width: 100%; max-width: 28px; border-radius: 6px 6px 3px 3px; background: linear-gradient(180deg, #8b5cf6, #6d28d9); }
+.dh-bar i.zero { background: #ece8f7; }
+.dh-bar-val { font-size: 11px; font-weight: 800; color: var(--ad-text); min-height: 14px; }
+.dh-bar-day { font-size: 10.5px; color: #a19dbb; }
+
+.dh-activity { display: flex; flex-direction: column; }
+.dh-activity li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; border-bottom: 1px solid #f1eef8; font-size: 13.5px; color: #4b4868; }
+.dh-activity li:last-child { border-bottom: 0; }
+.dh-activity b { font-size: 15px; font-weight: 800; color: var(--ad-text); }
+
+.dh-users li { display: flex; align-items: center; gap: 12px; padding: 11px 18px; border-bottom: 1px solid #f1eef8; }
+.dh-users li:last-child { border-bottom: 0; }
+.dh-avatar { width: 38px; height: 38px; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center; font-size: 14px; font-weight: 800; color: #6d28d9; background: #ede9fe; }
+.dh-user-main { flex: 1; min-width: 0; }
+.dh-user-name { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dh-user-main .dh-muted { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dh-user-side { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+
+.dh-quick { padding: 10px; display: flex; flex-direction: column; gap: 4px; }
+.dh-quick-item { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 12px; font-size: 14px; font-weight: 700; color: var(--ad-text); transition: background .12s; }
+.dh-quick-item:hover { background: var(--ad-soft); }
+.dh-quick-item > span { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; color: var(--ad-primary); background: var(--ad-soft); }
+.dh-quick-go { margin-left: auto; color: #c4c0d6; }

@@ -77,3 +77,10 @@ export function parseTimeString(timeStr: string | null | undefined): Time | unde
     if (isNaN(hour) || isNaN(minute)) return undefined;
     return new Time(hour, minute);
 }
+/** Full URL for an uploaded file: stored values are either "uploads/x.png" or already a full URL. */
+export function mediaUrl(path?: string | null) {
+    if (!path) return "";
+    if (/^(https?:|blob:|data:)/.test(path)) return path;
+    const base = String(import.meta.env.VITE_BASE_URL_MEDIA || "").replace(/\/$/, "");
+    return encodeURI(`${base}/${path.replace(/^\//, "")}`);
+}

@@ -13,20 +13,12 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     async function verify() {
         try {
             const resp = await checkAuthUser();
-            if (resp.data?.status === "yes") {
-                setAuthenticated(true);
-                setLoading(false);
-            } else {
-                setAuthenticated(false);
-                setLoading(false);
-            }
-        } catch (error) {
-            const er = error as { response: { data: { status: string } } }
-            const status = er?.response?.data?.status;
-            if (status === "no") {
-                setAuthenticated(false);
-                setLoading(false);
-            }
+            setAuthenticated(resp.data?.status === "yes");
+        } catch {
+            // 401 / network / server error: treat as logged out instead of spinning forever
+            setAuthenticated(false);
+        } finally {
+            setLoading(false);
         }
     }
     return (

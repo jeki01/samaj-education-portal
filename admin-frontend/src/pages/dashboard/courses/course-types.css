@@ -1,0 +1,17 @@
+.ct-grid { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
+@media (min-width: 900px) { .ct-grid { grid-template-columns: 1fr 1fr; } }
+.ct-col.is-disabled .ct-list, .ct-col.is-disabled .ct-hint { opacity: .7; }
+.ct-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ct-add { display: flex; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--ad-border); background: #fcfbff; }
+.ct-hint { padding: 36px 16px; text-align: center; font-size: 13.5px; color: var(--ad-muted); }
+.ct-list { padding: 6px; }
+.ct-row { display: flex; align-items: center; gap: 8px; min-height: 50px; padding: 4px 6px 4px 14px; border-radius: 12px; transition: background .12s; }
+.ct-row.pickable { cursor: pointer; }
+.ct-row:hover { background: #faf8ff; }
+.ct-row.on { background: var(--ad-soft); box-shadow: inset 3px 0 0 var(--ad-primary); }
+.ct-row.on .ct-name { color: var(--ad-primary); }
+.ct-name { flex: 1; min-width: 0; font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ct-go { color: #c4c0d6; }
+.ct-edit { flex: 1; display: flex; gap: 6px; align-items: center; }
+.ct-edit .ad-input { height: 36px; }
+.ad-icon-btn:disabled { opacity: .35; cursor: not-allowed; }

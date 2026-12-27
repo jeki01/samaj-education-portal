@@ -11,14 +11,13 @@ import SkillCoursePage from "@/pages/dashboard/subjects/SkillCoursePage";
 import SubjectIndex from "@/pages/dashboard/subjects/SubjectIndex";
 import UserListPage from "@/pages/dashboard/users/UserListPage";
 import OTP from "@/pages/otp/OTP";
-import { Route, Routes } from "react-router";
+import { Navigate, Route, Routes } from "react-router";
+import DashboardHome from "@/pages/dashboard/home/DashboardHome";
 import Login from "../pages/login/Login";
 import ProtectedRoute from "./ProtectedRoute";
 import PublicRoute from "./PublicRoute";
 
 export default function Index() {
-    console.log("friday-27feb-busibee-admin");
-
     return (
         <Routes>
             {/* Public Routes */}
@@ -29,6 +28,7 @@ export default function Index() {
             {/* Protected Routes */}
             <Route element={<ProtectedRoute />}>
                 <Route element={<Layout />}>
+                    <Route path="/dashboard" element={<DashboardHome />} />
                     <Route path="/course" element={<CoursePage />} />
                     <Route path="/subject-types" element={<SubjectType />} />
                     <Route path="/gov-exam" element={<GovCourseList />} />
@@ -40,6 +40,7 @@ export default function Index() {
                     <Route path="/skill-course/:slug" element={<SkillCoursePage />} />
                     <Route path="/skill-bundle" element={<SkillBundleIndex />} />
                     <Route path="/users" element={<UserListPage />} />
+                    <Route path="*" element={<Navigate to="/dashboard" replace />} />
                 </Route>
             </Route>
         </Routes>
