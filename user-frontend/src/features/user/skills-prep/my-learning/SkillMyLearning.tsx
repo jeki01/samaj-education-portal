@@ -14,7 +14,7 @@ export default function SkillMyLearning() {
                     <div className="course-list-title">My Courses</div>
                     <div className="course-list-subtitle">{loading ? "\u00a0" : `${count} skill course${count === 1 ? "" : "s"}`}</div>
                 </div>
-                <Link to="/explore-bundle" className="ml-filter-toggle">+ Explore bundles</Link>
+                <Link to="/explore-bundle" className="ml-filter-toggle ml-explore">+ Explore bundles</Link>
             </div>
             <div className="my-learn-list-box">
                 {loading && <CardSkeleton count={3} />}
