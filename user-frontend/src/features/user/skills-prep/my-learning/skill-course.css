@@ -16,6 +16,19 @@
 .skc-stats span { font-size: 11px; color: #6b7280; }
 .skc-progress { width: 100%; }
 
+/* mobile: compact hero so the tabs are visible without scrolling */
+@media (max-width: 767px) {
+    .skc-hero { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 12px; row-gap: 8px; padding: 12px; align-items: center; border-radius: 16px; }
+    .skc-hero-body { display: contents; }
+    .skc-hero-img { grid-column: 1; grid-row: 1 / 3; width: 112px; border-radius: 10px; align-self: center; }
+    .skc-hero-body > .mlc-chip { grid-column: 2; grid-row: 1; justify-self: start; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; }
+    .skc-title { grid-column: 2; grid-row: 2; align-self: start; font-size: 15px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .skc-stats { grid-column: 1 / -1; gap: 6px; }
+    .skc-stats div { flex-direction: row; justify-content: center; align-items: baseline; gap: 4px; padding: 6px 4px; border-radius: 10px; }
+    .skc-stats b { font-size: 15px; }
+    .skc-progress { grid-column: 1 / -1; }
+}
+
 .skc-tabs { width: 100%; background: #f3eefe !important; border-radius: 14px !important; padding: 4px !important; overflow-x: auto; scrollbar-width: none; }
 .skc-tabs::-webkit-scrollbar { display: none; }
 .skc-tab { height: 40px !important; padding: 0 14px !important; width: auto !important; flex: 1 0 auto; }
